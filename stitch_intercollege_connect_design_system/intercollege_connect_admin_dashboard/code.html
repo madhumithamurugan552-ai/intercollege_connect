@@ -1,0 +1,1121 @@
+<!DOCTYPE html><html lang="en" class="bg-surface"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterCollege Connect — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-abyss': '#FFFFFF',
+        'background-horizon': '#FFF9F8',
+        'electric-blue': '#A84240',
+        'on-electric-blue': '#FFFFFF',
+        'cyber-cyan': '#C87C79',
+        'on-cyber-cyan': '#390A0B',
+        'neon-purple': '#8D4C49',
+        'on-neon-purple': '#FFFFFF',
+        'primary': '#A84240',
+        'on-primary': '#FFFFFF',
+        'secondary': '#AA6461',
+        'on-secondary': '#070707',
+        'tertiary': '#785654',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B20',
+        'surface-container': '#FFF5F4',
+        'on-surface-variant': '#5F5E64',
+        'outline': '#E4E1E8',
+        'outline-variant': '#F0ECEB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .admin-bg {
+      background:
+        radial-gradient(ellipse 900px 520px at 12% 8%, rgba(255, 224, 218, 0.55), transparent 65%),
+        radial-gradient(ellipse 750px 500px at 88% 15%, rgba(255, 236, 232, 0.65), transparent 65%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFF9F8 55%, #FFF5F4 100%);
+    }
+    .network-grid {
+      background-image: radial-gradient(rgba(168, 66, 64, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #E4E1E8;
+      box-shadow: 0 8px 24px rgba(168, 66, 64, 0.05);
+    }
+    .glass-hover {
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(168, 66, 64, 0.35);
+      box-shadow: 0 12px 28px rgba(168, 66, 64, 0.10);
+    }
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #A84240 0%, #8D4C49 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(168, 66, 64, 0.22);
+    }
+    .btn-gradient-primary:hover {
+      box-shadow: 0 8px 24px rgba(168, 66, 64, 0.32);
+      transform: translateY(-1px);
+    }
+    .btn-gradient-outline {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #E4E1E8;
+    }
+    .btn-gradient-outline:hover {
+      border-color: #A84240;
+      background: #FFF5F4;
+    }
+    .sidebar-item-active {
+      background: #FFF5F4;
+      border: 1px solid rgba(168, 66, 64, 0.28);
+      box-shadow: 0 4px 12px rgba(168, 66, 64, 0.06);
+    }
+    .admin-badge-glow {
+      background: #FFF5F4;
+      border: 1px solid rgba(168, 66, 64, 0.30);
+    }
+  </style>
+</head>
+<body class="admin-bg bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="network-grid min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] border-r border-outline bg-surface/95 backdrop-blur-xl flex flex-col justify-between p-md sticky top-0 z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-sm px-sm py-xs">
+          <div class="w-9 h-9 rounded-md btn-gradient-primary flex items-center justify-center shrink-0">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-headline text-title-md text-on-surface leading-tight truncate" data-design-text-token="title-md">InterCollege</div>
+            <div class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ADMIN CONSOLE</div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav aria-label="Admin sections" class="flex flex-col gap-xs">
+          <button type="button" data-tab="overview" class="nav-tab sidebar-item-active flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-primary"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab="students" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Students</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">48.2k</span>
+          </button>
+
+          <button type="button" data-tab="colleges" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="building-2" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Colleges</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">312</span>
+          </button>
+
+          <button type="button" data-tab="uploads" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="file-up" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Uploads</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19.8k</span>
+          </button>
+
+          <button type="button" data-tab="reports" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+            </span>
+            <span id="reports-badge" class="px-sm py-0.5 rounded-full bg-error text-on-error font-mono text-mono-sm tabular-nums">3</span>
+          </button>
+
+          <button type="button" data-tab="categories" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Categories</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">21</span>
+          </button>
+
+          <button type="button" data-tab="statistics" class="nav-tab flex items-center justify-between w-full px-md py-sm rounded-md text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Statistics</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="rounded-lg p-md bg-surface-container border border-outline flex flex-col gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">All Systems Operational</span>
+        </div>
+        <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Moderation SLA: 14m avg response across 312 campuses.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-18 px-xl py-md border-b border-outline bg-surface/90 backdrop-blur-xl sticky top-0 z-20 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <h1 id="page-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Overview</h1>
+          <span class="admin-badge-glow inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-primary"></i>
+            <span>Admin</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-72 hidden md:block">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="global-admin-search" placeholder="Search students, colleges, uploads..." class="w-full pl-10 pr-md py-sm rounded-full bg-surface-container border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <button type="button" onclick="switchTab(&#39;reports&#39;)" class="relative w-10 h-10 rounded-full bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors" aria-label="Pending reports">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="w-2 h-2 rounded-full bg-error absolute top-2 right-2.5"></span>
+          </button>
+
+          <div class="flex items-center gap-sm pl-sm border-l border-outline">
+            <div class="w-9 h-9 rounded-full btn-gradient-primary flex items-center justify-center font-label text-label-sm text-on-primary">AK</div>
+            <div class="hidden sm:block">
+              <div class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Arjun Kapoor</div>
+              <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-xl flex flex-col gap-xl max-w-7xl w-full mx-auto">
+        <!-- Toast Notification Banner -->
+        <div id="admin-toast" class="hidden glass-card rounded-lg px-md py-sm flex items-center justify-between gap-md border-primary/40">
+          <div class="flex items-center gap-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i>
+            <span id="admin-toast-text" class="font-body text-body-md text-on-surface">Action completed.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;admin-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="panel-overview" class="tab-panel flex flex-col gap-lg">
+          <!-- Four Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Students</span>
+                <div class="w-10 h-10 rounded-md bg-surface-container border border-outline flex items-center justify-center text-primary">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm flex-wrap">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">48,290</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+12.4%</span>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Colleges</span>
+                <div class="w-10 h-10 rounded-md bg-surface-container border border-outline flex items-center justify-center text-primary">
+                  <i data-lucide="building-2" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm flex-wrap">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">312</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+8 campuses</span>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Uploads</span>
+                <div class="w-10 h-10 rounded-md bg-surface-container border border-outline flex items-center justify-center text-primary">
+                  <i data-lucide="file-up" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm flex-wrap">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">19,840</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+642 wk</span>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Downloads</span>
+                <div class="w-10 h-10 rounded-md bg-surface-container border border-outline flex items-center justify-center text-primary">
+                  <i data-lucide="download-cloud" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm flex-wrap">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">428,910</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+18.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row: Line Chart + Bar Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+            <!-- Line Chart: Downloads Over Time -->
+            <div class="lg:col-span-7 glass-card rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Downloads Over Time</h2>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Monthly student downloads across all verified campuses</p>
+                </div>
+                <span class="px-md py-xs rounded-full bg-surface-container border border-outline font-mono text-mono-sm text-primary tabular-nums">Last 7 Months</span>
+              </div>
+
+              <div class="w-full pt-sm">
+                <svg viewBox="0 0 640 240" class="w-full h-56 overflow-visible" role="img" aria-label="Downloads over time line chart">
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#C87C79"></stop>
+                      <stop offset="60%" stop-color="#A84240"></stop>
+                      <stop offset="100%" stop-color="#8D4C49"></stop>
+                    </linearGradient>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#A84240" stop-opacity="0.20"></stop>
+                      <stop offset="100%" stop-color="#FFF5F4" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid lines -->
+                  <line x1="40" y1="30" x2="620" y2="30" stroke="#E4E1E8" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="80" x2="620" y2="80" stroke="#E4E1E8" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="130" x2="620" y2="130" stroke="#E4E1E8" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="180" x2="620" y2="180" stroke="#E4E1E8"></line>
+                  <!-- Y-axis labels -->
+                  <text x="8" y="34" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">90k</text>
+                  <text x="8" y="84" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">60k</text>
+                  <text x="8" y="134" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">30k</text>
+                  <text x="16" y="184" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">0</text>
+                  <!-- Area & Line -->
+                  <path d="M55,152 L145,134 L235,140 L325,102 L415,82 L505,58 L595,38 L595,180 L55,180 Z" fill="url(#areaGrad)"></path>
+                  <path d="M55,152 L145,134 L235,140 L325,102 L415,82 L505,58 L595,38" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <!-- Data Points -->
+                  <circle cx="55" cy="152" r="4.5" fill="#FFFFFF" stroke="#C87C79" stroke-width="2.5"></circle>
+                  <circle cx="145" cy="134" r="4.5" fill="#FFFFFF" stroke="#C87C79" stroke-width="2.5"></circle>
+                  <circle cx="235" cy="140" r="4.5" fill="#FFFFFF" stroke="#A84240" stroke-width="2.5"></circle>
+                  <circle cx="325" cy="102" r="4.5" fill="#FFFFFF" stroke="#A84240" stroke-width="2.5"></circle>
+                  <circle cx="415" cy="82" r="4.5" fill="#FFFFFF" stroke="#A84240" stroke-width="2.5"></circle>
+                  <circle cx="505" cy="58" r="4.5" fill="#FFFFFF" stroke="#8D4C49" stroke-width="2.5"></circle>
+                  <circle cx="595" cy="38" r="5.5" fill="#A84240" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <!-- X-axis labels -->
+                  <text x="45" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Jun</text>
+                  <text x="135" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Jul</text>
+                  <text x="225" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Aug</text>
+                  <text x="315" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Sep</text>
+                  <text x="405" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Oct</text>
+                  <text x="495" y="206" fill="#5F5E64" font-size="11" font-family="Spline Sans Mono">Nov</text>
+                  <text x="585" y="206" fill="#A84240" font-size="11" font-family="Spline Sans Mono">Dec</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Bar Chart: Uploads by Category -->
+            <div class="lg:col-span-5 glass-card rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Uploads by Category</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Top active academic &amp; placement tracks</p>
+              </div>
+
+              <div class="flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">Data Structures &amp; Algorithms</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">4,820</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[88%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">Company Placement Prep</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">3,910</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[74%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">DBMS &amp; Operating Systems</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">3,140</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[60%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">AI &amp; Machine Learning</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">2,560</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[48%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">Aptitude &amp; HR Interviews</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">2,180</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[41%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Feed -->
+          <div class="glass-card rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Recent Activity Feed</h2>
+              <button type="button" onclick="switchTab(&#39;reports&#39;)" class="font-label text-label-sm text-primary hover:underline">Review Moderation Queue</button>
+            </div>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-surface-container text-primary border border-outline flex items-center justify-center shrink-0">
+                    <i data-lucide="file-check" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface"><span class="font-semibold">Priya Nair</span> uploaded <span class="text-primary font-medium">Distributed Systems Lecture Notes</span> (NUS Engineering)</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">Category: Operating Systems · PDF · 4.2 MB</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">4m ago</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-error/10 text-error border border-error/20 flex items-center justify-center shrink-0">
+                    <i data-lucide="flag" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">New report flagged on <span class="font-semibold">TCS NQT Leaked Mock Set 2026</span></p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">Reason: Copyright / Unverified Claim · Reported by R. Deshmukh</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">18m ago</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-surface-container text-primary border border-outline flex items-center justify-center shrink-0">
+                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Verified new partner campus: <span class="font-semibold">IIT Madras — BS Data Science</span></p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">Approved by Super Admin · 420 initial student invites</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">1h ago</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-warning/10 text-warning border border-warning/20 flex items-center justify-center shrink-0">
+                    <i data-lucide="user-x" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Account <span class="font-semibold">k.verma@nitw.ac.in</span> suspended for repeated spam uploads</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">Actioned by Moderation Bot · 3 warnings exceeded</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">3h ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: STUDENTS -->
+        <section id="panel-students" class="tab-panel hidden flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Students Directory</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Inspect student profiles, suspend policy violators, or remove accounts.</p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <select id="student-status-filter" onchange="filterStudents()" class="px-md py-sm rounded-full bg-surface-container border border-outline text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-container/70">
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Name</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">College</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Email</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Joined Date</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody" class="divide-y divide-outline-variant">
+                  <tr data-status="Active" class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Priya Nair</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">NUS Engineering</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">priya.nair@nus.edu.sg</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant tabular-nums">2025-09-12</td>
+                    <td class="px-lg py-md"><span class="status-pill px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Active</span></td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openStudentModal(&#39;Priya Nair&#39;, &#39;NUS Engineering&#39;, &#39;priya.nair@nus.edu.sg&#39;, &#39;24 Uploads · 3,842 Downloads&#39;)" class="px-sm py-xs rounded-sm bg-surface-container border border-outline text-label-sm text-on-surface hover:border-primary">View</button>
+                        <button type="button" onclick="toggleSuspend(this)" class="px-sm py-xs rounded-sm bg-warning/15 border border-warning/30 text-label-sm text-warning hover:bg-warning/25">Suspend</button>
+                        <button type="button" onclick="removeRow(this, &#39;Student account removed.&#39;)" class="px-sm py-xs rounded-sm bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="Active" class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Rohan Deshmukh</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">IIT Bombay</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">rohan.d@iitb.ac.in</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant tabular-nums">2025-10-04</td>
+                    <td class="px-lg py-md"><span class="status-pill px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Active</span></td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openStudentModal(&#39;Rohan Deshmukh&#39;, &#39;IIT Bombay&#39;, &#39;rohan.d@iitb.ac.in&#39;, &#39;19 Uploads · 2,410 Downloads&#39;)" class="px-sm py-xs rounded-sm bg-surface-container border border-outline text-label-sm text-on-surface hover:border-primary">View</button>
+                        <button type="button" onclick="toggleSuspend(this)" class="px-sm py-xs rounded-sm bg-warning/15 border border-warning/30 text-label-sm text-warning hover:bg-warning/25">Suspend</button>
+                        <button type="button" onclick="removeRow(this, &#39;Student account removed.&#39;)" class="px-sm py-xs rounded-sm bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="Active" class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Ananya Sharma</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">BITS Pilani</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">ananya.s@pilani.bits.edu</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-01-19</td>
+                    <td class="px-lg py-md"><span class="status-pill px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Active</span></td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openStudentModal(&#39;Ananya Sharma&#39;, &#39;BITS Pilani&#39;, &#39;ananya.s@pilani.bits.edu&#39;, &#39;15 Uploads · 1,980 Downloads&#39;)" class="px-sm py-xs rounded-sm bg-surface-container border border-outline text-label-sm text-on-surface hover:border-primary">View</button>
+                        <button type="button" onclick="toggleSuspend(this)" class="px-sm py-xs rounded-sm bg-warning/15 border border-warning/30 text-label-sm text-warning hover:bg-warning/25">Suspend</button>
+                        <button type="button" onclick="removeRow(this, &#39;Student account removed.&#39;)" class="px-sm py-xs rounded-sm bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="Suspended" class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Karan Verma</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">NIT Warangal</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">k.verma@nitw.ac.in</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-02-08</td>
+                    <td class="px-lg py-md"><span class="status-pill px-sm py-xs rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm">Suspended</span></td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openStudentModal(&#39;Karan Verma&#39;, &#39;NIT Warangal&#39;, &#39;k.verma@nitw.ac.in&#39;, &#39;2 Uploads · Flagged for Spam&#39;)" class="px-sm py-xs rounded-sm bg-surface-container border border-outline text-label-sm text-on-surface hover:border-primary">View</button>
+                        <button type="button" onclick="toggleSuspend(this)" class="px-sm py-xs rounded-sm bg-success/15 border border-success/30 text-label-sm text-success hover:bg-success/25">Reinstate</button>
+                        <button type="button" onclick="removeRow(this, &#39;Student account removed.&#39;)" class="px-sm py-xs rounded-sm bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: COLLEGES -->
+        <section id="panel-colleges" class="tab-panel hidden flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Colleges &amp; Universities</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Add new verified campuses or update existing college records.</p>
+            </div>
+            <button type="button" onclick="openCollegeModal()" class="btn-gradient-primary px-lg py-sm rounded-full font-label text-label-lg inline-flex items-center gap-xs transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add College</span>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-container/70">
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">College Name</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">University</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Students</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Uploads</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="colleges-tbody" class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">NUS Engineering</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">National University of Singapore</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">3,420</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-primary tabular-nums">1,890</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Verified</span></td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openCollegeModal(&#39;NUS Engineering&#39;, &#39;National University of Singapore&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">IIT Bombay</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">Indian Institute of Technology</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">4,180</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-primary tabular-nums">2,640</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Verified</span></td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openCollegeModal(&#39;IIT Bombay&#39;, &#39;Indian Institute of Technology&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">BITS Pilani</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">Birla Institute of Technology &amp; Science</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">2,910</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-primary tabular-nums">1,512</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm">Verified</span></td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openCollegeModal(&#39;BITS Pilani&#39;, &#39;Birla Institute of Technology &amp; Science&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: UPLOADS MONITOR -->
+        <section id="panel-uploads" class="tab-panel hidden flex-col gap-lg">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Uploads Monitor</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Audit recent student uploads across all departments and remove invalid materials.</p>
+          </div>
+
+          <div class="glass-card rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-container/70">
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Resource Title</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Uploader</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Category</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Format</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase">Downloads</th>
+                    <th class="px-lg py-md font-label text-label-sm text-on-surface-variant uppercase text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Distributed Systems Lecture Notes</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">Priya Nair · NUS</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">Operating Systems</span></td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">PDF</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">1,420</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="removeRow(this, &#39;Upload removed from catalog.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">Amazon SDE-1 System Design Cheat Sheet</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">Rohan Deshmukh · IITB</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">Company Prep</span></td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">PDF</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">3,184</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="removeRow(this, &#39;Upload removed from catalog.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container/40 transition-colors">
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">DBMS Normalization &amp; B+ Trees Deck</td>
+                    <td class="px-lg py-md font-body text-body-md text-on-surface-variant">Ananya Sharma · BITS</td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">DBMS</span></td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface-variant">PPTX</td>
+                    <td class="px-lg py-md font-mono text-mono-sm text-on-surface tabular-nums">942</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="removeRow(this, &#39;Upload removed from catalog.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 text-label-sm text-error hover:bg-error/25">Remove</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: REPORTS QUEUE -->
+        <section id="panel-reports" class="tab-panel hidden flex-col gap-lg">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Reports Moderation Queue</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Review flagged resources and either approve them as safe or reject and remove them.</p>
+          </div>
+
+          <div id="reports-list" class="flex flex-col gap-md">
+            <div class="report-card glass-card rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs max-w-2xl">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-error/15 text-error border border-error/30 font-label text-label-sm">Copyright Claim</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reported 18m ago</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface">TCS NQT Leaked Mock Set 2026 (PDF)</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Reason: Contains proprietary test screenshots · Reporter: <span class="text-on-surface">Rohan Deshmukh (IIT Bombay)</span></p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" onclick="resolveReport(this, &#39;Report dismissed — resource approved.&#39;)" class="px-md py-sm rounded-full bg-success/15 border border-success/40 text-success font-label text-label-lg hover:bg-success/25">Approve</button>
+                <button type="button" onclick="resolveReport(this, &#39;Resource rejected and removed.&#39;)" class="px-md py-sm rounded-full bg-error/15 border border-error/40 text-error font-label text-label-lg hover:bg-error/25">Reject / Remove</button>
+              </div>
+            </div>
+
+            <div class="report-card glass-card rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs max-w-2xl">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm">Corrupted / Empty File</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reported 2h ago</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface">Computer Networks Lab Manual Sem 5</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Reason: Blank pages after page 3 · Reporter: <span class="text-on-surface">Meera Krishnan (VIT Vellore)</span></p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" onclick="resolveReport(this, &#39;Report dismissed — resource approved.&#39;)" class="px-md py-sm rounded-full bg-success/15 border border-success/40 text-success font-label text-label-lg hover:bg-success/25">Approve</button>
+                <button type="button" onclick="resolveReport(this, &#39;Resource rejected and removed.&#39;)" class="px-md py-sm rounded-full bg-error/15 border border-error/40 text-error font-label text-label-lg hover:bg-error/25">Reject / Remove</button>
+              </div>
+            </div>
+
+            <div class="report-card glass-card rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs max-w-2xl">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-error/15 text-error border border-error/30 font-label text-label-sm">Spam / Promotional</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reported 5h ago</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface">Guaranteed Placement Coaching Bundle</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Reason: External paid affiliate links inside DOCX · Reporter: <span class="text-on-surface">Ananya Sharma (BITS Pilani)</span></p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" onclick="resolveReport(this, &#39;Report dismissed — resource approved.&#39;)" class="px-md py-sm rounded-full bg-success/15 border border-success/40 text-success font-label text-label-lg hover:bg-success/25">Approve</button>
+                <button type="button" onclick="resolveReport(this, &#39;Resource rejected and removed.&#39;)" class="px-md py-sm rounded-full bg-error/15 border border-error/40 text-error font-label text-label-lg hover:bg-error/25">Reject / Remove</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CATEGORIES MANAGER -->
+        <section id="panel-categories" class="tab-panel hidden flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Categories Manager</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Organize Academic and Placement resource taxonomy across the platform.</p>
+            </div>
+            <button type="button" onclick="openCategoryModal()" class="btn-gradient-primary px-lg py-sm rounded-full font-label text-label-lg inline-flex items-center gap-xs transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Category</span>
+            </button>
+          </div>
+
+          <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary uppercase">Academic</span>
+                  <h3 class="font-headline text-title-md text-on-surface mt-xs">Data Structures</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,820 files</span>
+              </div>
+              <div class="flex items-center justify-end gap-xs pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openCategoryModal(&#39;Data Structures&#39;, &#39;Academic&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                <button type="button" onclick="removeCard(this, &#39;Category deleted.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 font-label text-label-sm text-error hover:bg-error/25">Delete</button>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary uppercase">Placement</span>
+                  <h3 class="font-headline text-title-md text-on-surface mt-xs">Coding Practice</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3,410 files</span>
+              </div>
+              <div class="flex items-center justify-end gap-xs pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openCategoryModal(&#39;Coding Practice&#39;, &#39;Placement&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                <button type="button" onclick="removeCard(this, &#39;Category deleted.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 font-label text-label-sm text-error hover:bg-error/25">Delete</button>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary uppercase">Academic</span>
+                  <h3 class="font-headline text-title-md text-on-surface mt-xs">Operating Systems</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2,190 files</span>
+              </div>
+              <div class="flex items-center justify-end gap-xs pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openCategoryModal(&#39;Operating Systems&#39;, &#39;Academic&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                <button type="button" onclick="removeCard(this, &#39;Category deleted.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 font-label text-label-sm text-error hover:bg-error/25">Delete</button>
+              </div>
+            </div>
+
+            <div class="glass-card glass-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary uppercase">Placement</span>
+                  <h3 class="font-headline text-title-md text-on-surface mt-xs">Company Prep</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3,910 files</span>
+              </div>
+              <div class="flex items-center justify-end gap-xs pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openCategoryModal(&#39;Company Prep&#39;, &#39;Placement&#39;)" class="px-md py-xs rounded-full btn-gradient-outline font-label text-label-sm text-on-surface">Edit</button>
+                <button type="button" onclick="removeCard(this, &#39;Category deleted.&#39;)" class="px-md py-xs rounded-full bg-error/15 border border-error/30 font-label text-label-sm text-error hover:bg-error/25">Delete</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: DOWNLOAD STATISTICS -->
+        <section id="panel-statistics" class="tab-panel hidden flex-col gap-lg">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Download Statistics &amp; Top Resources</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Track peak demand by file format and the highest-performing study materials.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+            <!-- Chart Card -->
+            <div class="lg:col-span-6 glass-card rounded-lg p-lg flex flex-col justify-between gap-md">
+              <h3 class="font-headline text-title-md text-on-surface">Downloads by Resource Format</h3>
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-md">
+                  <span class="font-mono text-mono-sm text-on-surface w-16">PDF</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[78%]"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums w-20 text-right">334,540</span>
+                </div>
+                <div class="flex items-center justify-between gap-md">
+                  <span class="font-mono text-mono-sm text-on-surface w-16">PPTX</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[42%]"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums w-20 text-right">58,120</span>
+                </div>
+                <div class="flex items-center justify-between gap-md">
+                  <span class="font-mono text-mono-sm text-on-surface w-16">DOCX</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-primary to-cyber-cyan w-[26%]"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums w-20 text-right">24,890</span>
+                </div>
+                <div class="flex items-center justify-between gap-md">
+                  <span class="font-mono text-mono-sm text-on-surface w-16">TXT</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-primary w-[12%]"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums w-20 text-right">11,360</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Resources List -->
+            <div class="lg:col-span-6 glass-card rounded-lg p-lg flex flex-col gap-md">
+              <h3 class="font-headline text-title-md text-on-surface">Top Downloaded Resources</h3>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-container border border-outline text-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">1</span>
+                    <div>
+                      <div class="font-label text-label-lg text-on-surface">DSA 150 Must-Solve Interview Sheet</div>
+                      <div class="font-mono text-mono-sm text-on-surface-variant">IIT Bombay · Coding Practice</div>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">18,420 dl</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-container border border-outline text-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">2</span>
+                    <div>
+                      <div class="font-label text-label-lg text-on-surface">TCS Digital &amp; Prime Aptitude Pack</div>
+                      <div class="font-mono text-mono-sm text-on-surface-variant">VIT Vellore · Company Prep</div>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">14,910 dl</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-container border border-outline text-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+                    <div>
+                      <div class="font-label text-label-lg text-on-surface">Operating Systems Process Sync Notes</div>
+                      <div class="font-mono text-mono-sm text-on-surface-variant">NUS Engineering · OS</div>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">11,280 dl</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-container border border-outline text-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">4</span>
+                    <div>
+                      <div class="font-label text-label-lg text-on-surface">Amazon Behavioral &amp; LP Guide</div>
+                      <div class="font-mono text-mono-sm text-on-surface-variant">BITS Pilani · HR Questions</div>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">9,640 dl</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Interactive Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-md">
+    <div class="glass-card rounded-lg max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-headline text-title-lg text-on-surface">Details</h3>
+        <button type="button" onclick="closeModal()" class="text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="flex flex-col gap-md font-body text-body-md text-on-surface-variant"></div>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" onclick="closeModal()" class="px-md py-sm rounded-full btn-gradient-outline font-label text-label-lg text-on-surface">Close</button>
+        <button type="button" id="modal-save-btn" onclick="saveModal()" class="hidden px-lg py-sm rounded-full btn-gradient-primary font-label text-label-lg">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabTitles = {
+      overview: 'Overview',
+      students: 'Students',
+      colleges: 'Colleges',
+      uploads: 'Uploads',
+      reports: 'Reports',
+      categories: 'Categories',
+      statistics: 'Statistics'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('flex');
+      });
+      const activePanel = document.getElementById('panel-' + tabId);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('flex');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('sidebar-item-active', isTarget);
+        btn.classList.toggle('text-on-surface', isTarget);
+        btn.classList.toggle('text-on-surface-variant', !isTarget);
+      });
+
+      document.getElementById('page-title').textContent = tabTitles[tabId] || 'Overview';
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+    }
+
+    function filterStudents() {
+      const val = document.getElementById('student-status-filter').value;
+      document.querySelectorAll('#students-tbody tr').forEach(row => {
+        row.classList.toggle('hidden', val !== 'all' && row.getAttribute('data-status') !== val);
+      });
+    }
+
+    function toggleSuspend(btn) {
+      const row = btn.closest('tr');
+      const pill = row.querySelector('.status-pill');
+      const isSuspended = row.getAttribute('data-status') === 'Suspended';
+      if (isSuspended) {
+        row.setAttribute('data-status', 'Active');
+        pill.textContent = 'Active';
+        pill.className = 'status-pill px-sm py-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm';
+        btn.textContent = 'Suspend';
+        showToast('Student account reinstated.');
+      } else {
+        row.setAttribute('data-status', 'Suspended');
+        pill.textContent = 'Suspended';
+        pill.className = 'status-pill px-sm py-xs rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm';
+        btn.textContent = 'Reinstate';
+        showToast('Student account suspended.');
+      }
+    }
+
+    function removeRow(btn, msg) {
+      btn.closest('tr').remove();
+      showToast(msg);
+    }
+
+    function removeCard(btn, msg) {
+      btn.closest('.glass-card').remove();
+      showToast(msg);
+    }
+
+    function resolveReport(btn, msg) {
+      btn.closest('.report-card').remove();
+      const remaining = document.querySelectorAll('.report-card').length;
+      document.getElementById('reports-badge').textContent = remaining;
+      showToast(msg);
+    }
+
+    function openStudentModal(name, college, email, stats) {
+      document.getElementById('modal-title').textContent = name;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="flex flex-col gap-xs">
+          <div><span class="text-on-surface font-semibold">College:</span> ${college}</div>
+          <div><span class="text-on-surface font-semibold">Email:</span> <span class="font-mono text-mono-sm">${email}</span></div>
+          <div><span class="text-on-surface font-semibold">Activity:</span> ${stats}</div>
+        </div>
+      `;
+      document.getElementById('modal-save-btn').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function openCollegeModal(name = '', uni = '') {
+      document.getElementById('modal-title').textContent = name ? 'Edit College' : 'Add College';
+      document.getElementById('modal-body').innerHTML = `
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface">College Name</span>
+          <input type="text" value="${name}" placeholder="e.g. Stanford Engineering" class="px-md py-sm rounded-md bg-surface-container border border-outline text-on-surface focus:border-primary outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface">University Name</span>
+          <input type="text" value="${uni}" placeholder="e.g. Stanford University" class="px-md py-sm rounded-md bg-surface-container border border-outline text-on-surface focus:border-primary outline-none">
+        </label>
+      `;
+      document.getElementById('modal-save-btn').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function openCategoryModal(name = '', group = 'Academic') {
+      document.getElementById('modal-title').textContent = name ? 'Edit Category' : 'Add Category';
+      document.getElementById('modal-body').innerHTML = `
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface">Category Name</span>
+          <input type="text" value="${name}" placeholder="e.g. Cloud Computing" class="px-md py-sm rounded-md bg-surface-container border border-outline text-on-surface focus:border-primary outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface">Track</span>
+          <select class="px-md py-sm rounded-md bg-surface-container border border-outline text-on-surface focus:border-primary outline-none">
+            <option ${group === 'Academic' ? 'selected' : ''}>Academic</option>
+            <option ${group === 'Placement' ? 'selected' : ''}>Placement</option>
+          </select>
+        </label>
+      `;
+      document.getElementById('modal-save-btn').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function saveModal() {
+      closeModal();
+      showToast('Record saved successfully.');
+    }
+  </script>
+
+
+</body></html>

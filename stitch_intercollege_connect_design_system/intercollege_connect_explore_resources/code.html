@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterCollege Connect — Explore Resources</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-abyss': '#FFFFFF',
+        'background-horizon': '#FFF9F8',
+        'electric-blue': '#A84240',
+        'on-electric-blue': '#FFFFFF',
+        'cyber-cyan': '#C87C79',
+        'on-cyber-cyan': '#390A0B',
+        'neon-purple': '#8D4C49',
+        'on-neon-purple': '#FFFFFF',
+        'primary': '#A84240',
+        'on-primary': '#FFFFFF',
+        'secondary': '#AA6461',
+        'on-secondary': '#070707',
+        'tertiary': '#785654',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B20',
+        'surface-container': '#FFF5F4',
+        'on-surface-variant': '#5F5E64',
+        'outline': '#E4E1E8',
+        'outline-variant': '#F0ECEB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #1E6BFF 0%, #0054D7 55%, #007687 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(30, 107, 255, 0.22);
+    }
+    .btn-gradient-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #236DFF 0%, #1E6BFF 50%, #008395 100%);
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.32);
+      transform: translateY(-1px);
+    }
+    .glass-card-gradient {
+      position: relative;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E4E1E8;
+      box-shadow: 0 8px 24px rgba(27, 27, 32, 0.04);
+    }
+    .glass-card-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(30, 107, 255, 0.24), rgba(168, 66, 64, 0.18), rgba(34, 211, 238, 0.24));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card-hover {
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(30, 107, 255, 0.12);
+    }
+    .input-blue-cyan-focus:focus {
+      border-color: #1E6BFF;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+      outline: none;
+    }
+    .explore-bg {
+      background: linear-gradient(180deg, #FFF9F8 0%, #FFFFFF 35%, #F6F9FF 100%);
+    }
+  </style>
+</head>
+<body class="bg-background-abyss text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] explore-bg flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent Logged-In Top Navbar -->
+    <header class="sticky top-0 z-40 border-b border-outline bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-xl h-[72px] flex items-center justify-between gap-lg">
+        <!-- Brand Logo -->
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <i data-lucide="network" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">InterCollege Connect</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Home</a>
+          <a href="#" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Explore</a>
+          <a href="#placements" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Placements</a>
+          <a href="#upload" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Upload</a>
+          <a href="#profile" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Profile</a>
+        </nav>
+
+        <!-- Search Icon & Profile Avatar -->
+        <div class="flex items-center gap-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search resources and placements" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <a href="#profile" aria-label="Priya Nair profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            PN
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-xl flex flex-col gap-lg">
+
+      <!-- Top Search & Category Mode Toggle -->
+      <section class="flex flex-col gap-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Explore Resources
+          </h1>
+
+          <!-- Academic / Placement Toggle -->
+          <div role="tablist" aria-label="Resource track" class="inline-grid grid-cols-2 p-xs rounded-full bg-surface-container border border-outline w-fit">
+            <button id="mode-academic" role="tab" type="button" aria-selected="true" class="px-lg py-sm rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors duration-hover-glow">
+              Academic
+            </button>
+            <button id="mode-placement" role="tab" type="button" aria-selected="false" class="px-lg py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-hover-glow">
+              Placement
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Global Search Bar -->
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="absolute left-5 text-on-surface-variant pointer-events-none">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </span>
+          <input type="search" aria-label="Search study notes, subjects, colleges, or placement guides" placeholder="Search by title, subject, college, or contributor (e.g. Dynamic Programming, MIT, DBMS)..." class="input-blue-cyan-focus w-full pl-12 pr-lg py-3.5 rounded-full bg-surface border border-outline text-body-lg text-on-surface placeholder-on-surface-variant shadow-sm transition-shadow duration-hover-glow">
+        </div>
+
+        <!-- Category Chips Row: Academic (Visible by Default) -->
+        <div id="chips-academic" class="flex flex-wrap items-center gap-sm" aria-label="Academic categories">
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary">All Academic</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Programming Languages</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Data Structures</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">DBMS</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Operating Systems</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Computer Networks</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Computer Architecture</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Cloud Computing</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Cybersecurity</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">AI</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Machine Learning</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Web Development</button>
+        </div>
+
+        <!-- Category Chips Row: Placement (Hidden by Default) -->
+        <div id="chips-placement" class="hidden flex-wrap items-center gap-sm" aria-label="Placement categories">
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary">All Placement</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Aptitude</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Logical Reasoning</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Verbal Ability</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Technical Questions</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">HR Questions</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Coding Practice</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Company Prep</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Resume</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Group Discussion</button>
+          <button type="button" class="chip-btn px-md py-1.5 rounded-full font-label text-label-sm bg-surface border border-outline text-on-surface-variant hover:border-primary hover:text-primary">Placement Experiences</button>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace: Sidebar Filters + Main Resource Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Sidebar Filters (3 cols) -->
+        <aside aria-label="Filters" class="lg:col-span-3 glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface flex items-center gap-xs">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span>Filters</span>
+            </h2>
+            <button id="btn-clear-filters" type="button" class="font-label text-label-sm text-primary hover:underline">Clear filters</button>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">College</span>
+            <select class="input-blue-cyan-focus w-full px-sm py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+              <option>All Colleges</option>
+              <option>MIT Open Lab</option>
+              <option>NUS Engineering</option>
+              <option>TU Munich</option>
+              <option>ETH Zurich</option>
+              <option>IIT Delhi</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">University</span>
+            <select class="input-blue-cyan-focus w-full px-sm py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+              <option>All Universities</option>
+              <option>National University of Singapore</option>
+              <option>Massachusetts Institute of Technology</option>
+              <option>Technical University of Munich</option>
+              <option>ETH Zurich</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Department</span>
+            <select class="input-blue-cyan-focus w-full px-sm py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+              <option>All Departments</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Data Science &amp; AI</option>
+              <option>Electronics &amp; Communication</option>
+            </select>
+          </label>
+
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface mb-xs">Academic Year</legend>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> 1st Year
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> 2nd Year
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> 3rd Year
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> 4th Year
+            </label>
+          </fieldset>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Subject</span>
+            <select class="input-blue-cyan-focus w-full px-sm py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+              <option>All Subjects</option>
+              <option>Data Structures &amp; Algorithms</option>
+              <option>Database Management Systems</option>
+              <option>Operating Systems</option>
+              <option>Computer Networks</option>
+              <option>Machine Learning</option>
+            </select>
+          </label>
+
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface mb-xs">Resource Category</legend>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Lecture Notes
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Lab Reports
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Cheatsheets
+            </label>
+            <label class="flex items-center gap-sm text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Question Banks
+            </label>
+          </fieldset>
+        </aside>
+
+        <!-- Main Area (9 cols) -->
+        <section class="lg:col-span-9 flex flex-col gap-lg">
+          <!-- Main Area Header with Sort Dropdown -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Showing <span class="font-label text-on-surface tabular-nums">4</span> of <span class="font-label text-on-surface tabular-nums">19,450</span> verified resources
+            </p>
+
+            <label class="flex items-center gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sort by</span>
+              <select class="input-blue-cyan-focus px-md py-2 rounded-md bg-surface border border-outline text-label-lg text-on-surface">
+                <option>Newest</option>
+                <option>Trending</option>
+                <option>Most Downloaded</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Main Grid of Resource Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+
+            <!-- Resource Card 1 -->
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">
+                    Data Structures
+                  </span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-md bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+                    PDF
+                  </span>
+                </div>
+
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  Graph Algorithms &amp; Dynamic Programming Cheatsheet
+                </h3>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  MIT Open Lab · Computer Science · Algorithms
+                </p>
+
+                <!-- Contributor & Meta -->
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm">AC</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Alex Chen</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Dec 06</span>
+                </div>
+              </div>
+
+              <div class="pt-sm border-t border-outline-variant flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="download" class="w-4 h-4 text-primary" aria-hidden="true"></i> 1,240
+                    </span>
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="star" class="w-4 h-4 text-primary" aria-hidden="true"></i> 4.9
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Like resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Bookmark resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" data-preview-title="Graph Algorithms &amp; Dynamic Programming Cheatsheet" data-preview-meta="MIT Open Lab · Computer Science · PDF · 28 pages" data-preview-author="Alex Chen (MIT Open Lab, 4th Year)" class="btn-preview-trigger px-md py-2 rounded-full border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-hover-glow">
+                    Preview
+                  </button>
+                  <button type="button" class="btn-gradient-primary px-md py-2 rounded-full font-label text-label-lg transition-transform duration-hover-glow">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Resource Card 2 -->
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">
+                    DBMS
+                  </span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-md bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+                    PPT
+                  </span>
+                </div>
+
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  DBMS Indexing, B+ Trees &amp; Query Optimization Deck
+                </h3>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  TU Munich · Information Systems · Databases
+                </p>
+
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm">LK</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Lukas Weber</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Dec 04</span>
+                </div>
+              </div>
+
+              <div class="pt-sm border-t border-outline-variant flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="download" class="w-4 h-4 text-primary" aria-hidden="true"></i> 745
+                    </span>
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="star" class="w-4 h-4 text-primary" aria-hidden="true"></i> 4.8
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Like resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Bookmark resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" data-preview-title="DBMS Indexing, B+ Trees &amp; Query Optimization Deck" data-preview-meta="TU Munich · Information Systems · PPT · 42 slides" data-preview-author="Lukas Weber (TU Munich, 3rd Year)" class="btn-preview-trigger px-md py-2 rounded-full border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-hover-glow">
+                    Preview
+                  </button>
+                  <button type="button" class="btn-gradient-primary px-md py-2 rounded-full font-label text-label-lg transition-transform duration-hover-glow">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Resource Card 3 -->
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">
+                    Operating Systems
+                  </span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-md bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+                    DOC
+                  </span>
+                </div>
+
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  OS Process Scheduling &amp; Deadlock Avoidance Lab
+                </h3>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  NUS Engineering · Computer Science · Systems
+                </p>
+
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm">PN</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Priya Nair</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Dec 02</span>
+                </div>
+              </div>
+
+              <div class="pt-sm border-t border-outline-variant flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="download" class="w-4 h-4 text-primary" aria-hidden="true"></i> 890
+                    </span>
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="star" class="w-4 h-4 text-primary" aria-hidden="true"></i> 4.7
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Like resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Bookmark resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" data-preview-title="OS Process Scheduling &amp; Deadlock Avoidance Lab" data-preview-meta="NUS Engineering · Computer Science · DOC · 16 pages" data-preview-author="Priya Nair (NUS Engineering, 3rd Year)" class="btn-preview-trigger px-md py-2 rounded-full border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-hover-glow">
+                    Preview
+                  </button>
+                  <button type="button" class="btn-gradient-primary px-md py-2 rounded-full font-label text-label-lg transition-transform duration-hover-glow">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Resource Card 4 -->
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">
+                    Interview Questions
+                  </span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-md bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+                    TXT
+                  </span>
+                </div>
+
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  2026 System Design &amp; Behavioral Question Bank
+                </h3>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  ETH Zurich · Computer Science · Placement Prep
+                </p>
+
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm">EM</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Elena Meier</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Nov 29</span>
+                </div>
+              </div>
+
+              <div class="pt-sm border-t border-outline-variant flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="download" class="w-4 h-4 text-primary" aria-hidden="true"></i> 4,320
+                    </span>
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm tabular-nums">
+                      <i data-lucide="star" class="w-4 h-4 text-primary" aria-hidden="true"></i> 5.0
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Like resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Bookmark resource" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+                      <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" data-preview-title="2026 System Design &amp; Behavioral Question Bank" data-preview-meta="ETH Zurich · Computer Science · TXT · 120 prompts" data-preview-author="Elena Meier (ETH Zurich, 4th Year)" class="btn-preview-trigger px-md py-2 rounded-full border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-hover-glow">
+                    Preview
+                  </button>
+                  <button type="button" class="btn-gradient-primary px-md py-2 rounded-full font-label text-label-lg transition-transform duration-hover-glow">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Pagination" class="pt-md flex items-center justify-center gap-sm">
+            <button type="button" class="px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Previous</button>
+            <button type="button" aria-current="page" class="w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-sm">1</button>
+            <button type="button" class="w-9 h-9 rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm hover:border-primary">2</button>
+            <button type="button" class="w-9 h-9 rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm hover:border-primary">3</button>
+            <span class="px-xs text-on-surface-variant font-mono text-mono-sm">...</span>
+            <button type="button" class="w-9 h-9 rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm hover:border-primary">24</button>
+            <button type="button" class="px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">Next</button>
+          </nav>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Resource Detail Modal (Hidden by Default, Triggered by Preview) -->
+    <div id="resource-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-resource-title" class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm p-lg flex items-center justify-center">
+      <div class="w-full max-w-3xl glass-card-gradient rounded-lg p-lg sm:p-xl flex flex-col gap-lg">
+        <header class="flex items-start justify-between gap-md">
+          <div>
+            <p id="modal-resource-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-primary mb-xs">MIT Open Lab · Computer Science · PDF · 28 pages</p>
+            <h2 id="modal-resource-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Graph Algorithms &amp; Dynamic Programming Cheatsheet</h2>
+          </div>
+          <button id="btn-close-modal" type="button" aria-label="Close resource preview" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline text-on-surface-variant hover:text-primary hover:border-primary">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- Document Preview Area -->
+        <div class="rounded-md border border-outline bg-surface-container p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between text-on-surface-variant">
+            <span class="font-mono text-mono-sm">Page 1 of 28 · Document Preview</span>
+            <span class="font-mono text-mono-sm">100%</span>
+          </div>
+          <div class="rounded-sm bg-surface border border-outline p-md text-body-md text-on-surface-variant">
+            Section 1: Shortest Paths (Dijkstra, Bellman-Ford, Floyd-Warshall), Topological Sort, and DP State Transition Patterns with annotated time-space complexity tables.
+          </div>
+        </div>
+
+        <!-- Description & Contributor Profile -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md border-b border-outline-variant pb-md">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-sm">AC</span>
+            <div>
+              <p id="modal-resource-author" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Alex Chen (MIT Open Lab, 4th Year)</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Verified Campus Contributor · 18 uploads</p>
+            </div>
+          </div>
+
+          <!-- Like / Bookmark / Report -->
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+              <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i> Like
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+              <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i> Save
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-1.5 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:border-error hover:text-error">
+              <i data-lucide="flag" class="w-4 h-4" aria-hidden="true"></i> Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Star Rating Input & Comments -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rate this resource</span>
+            <div class="flex items-center gap-xs" role="radiogroup" aria-label="Star rating">
+              <button type="button" aria-label="1 star" class="text-primary"><i data-lucide="star" class="w-5 h-5" aria-hidden="true"></i></button>
+              <button type="button" aria-label="2 stars" class="text-primary"><i data-lucide="star" class="w-5 h-5" aria-hidden="true"></i></button>
+              <button type="button" aria-label="3 stars" class="text-primary"><i data-lucide="star" class="w-5 h-5" aria-hidden="true"></i></button>
+              <button type="button" aria-label="4 stars" class="text-primary"><i data-lucide="star" class="w-5 h-5" aria-hidden="true"></i></button>
+              <button type="button" aria-label="5 stars" class="text-on-surface-variant hover:text-primary"><i data-lucide="star" class="w-5 h-5" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- Comments List -->
+          <div class="flex flex-col gap-sm">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Comments (2)</p>
+            <div class="rounded-md bg-surface-container p-sm text-body-md text-on-surface">
+              <span class="font-label text-label-sm text-primary">Rohan S. (IIT Delhi):</span> Super clear DP transition examples—helped me ace my midterm.
+            </div>
+            <div class="flex items-center gap-sm">
+              <input type="text" placeholder="Add a helpful comment..." class="input-blue-cyan-focus flex-1 px-md py-2 rounded-full bg-surface border border-outline text-body-md text-on-surface placeholder-on-surface-variant">
+              <button type="button" class="btn-gradient-primary px-lg py-2 rounded-full font-label text-label-sm">Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Toggle & Modal Preview Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modeAcademic = document.getElementById('mode-academic');
+      const modePlacement = document.getElementById('mode-placement');
+      const chipsAcademic = document.getElementById('chips-academic');
+      const chipsPlacement = document.getElementById('chips-placement');
+
+      function setMode(isAcademic) {
+        if (isAcademic) {
+          modeAcademic.classList.add('bg-primary', 'text-on-primary');
+          modeAcademic.classList.remove('text-on-surface-variant');
+          modePlacement.classList.remove('bg-primary', 'text-on-primary');
+          modePlacement.classList.add('text-on-surface-variant');
+          chipsAcademic.classList.remove('hidden');
+          chipsAcademic.classList.add('flex');
+          chipsPlacement.classList.add('hidden');
+          chipsPlacement.classList.remove('flex');
+        } else {
+          modePlacement.classList.add('bg-primary', 'text-on-primary');
+          modePlacement.classList.remove('text-on-surface-variant');
+          modeAcademic.classList.remove('bg-primary', 'text-on-primary');
+          modeAcademic.classList.add('text-on-surface-variant');
+          chipsPlacement.classList.remove('hidden');
+          chipsPlacement.classList.add('flex');
+          chipsAcademic.classList.add('hidden');
+          chipsAcademic.classList.remove('flex');
+        }
+      }
+
+      modeAcademic.addEventListener('click', () => setMode(true));
+      modePlacement.addEventListener('click', () => setMode(false));
+
+      const modal = document.getElementById('resource-detail-modal');
+      const modalTitle = document.getElementById('modal-resource-title');
+      const modalMeta = document.getElementById('modal-resource-meta');
+      const modalAuthor = document.getElementById('modal-resource-author');
+      const closeBtn = document.getElementById('btn-close-modal');
+
+      document.querySelectorAll('.btn-preview-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalTitle.textContent = btn.getAttribute('data-preview-title');
+          modalMeta.textContent = btn.getAttribute('data-preview-meta');
+          modalAuthor.textContent = btn.getAttribute('data-preview-author');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+  </script>
+
+
+</body></html>

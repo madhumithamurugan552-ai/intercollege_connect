@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterCollege Connect — Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-abyss': '#FFFFFF',
+        'background-horizon': '#FFF9F8',
+        'electric-blue': '#A84240',
+        'on-electric-blue': '#FFFFFF',
+        'cyber-cyan': '#C87C79',
+        'on-cyber-cyan': '#390A0B',
+        'neon-purple': '#8D4C49',
+        'on-neon-purple': '#FFFFFF',
+        'primary': '#A84240',
+        'on-primary': '#FFFFFF',
+        'secondary': '#AA6461',
+        'on-secondary': '#070707',
+        'tertiary': '#785654',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B20',
+        'surface-container': '#FFF5F4',
+        'on-surface-variant': '#5F5E64',
+        'outline': '#E4E1E8',
+        'outline-variant': '#F0ECEB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #1E6BFF 0%, #0054D7 55%, #007687 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(30, 107, 255, 0.22);
+    }
+    .btn-gradient-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #236DFF 0%, #1E6BFF 50%, #008395 100%);
+      box-shadow: 0 8px 26px rgba(34, 211, 238, 0.34);
+      transform: translateY(-1px);
+    }
+    .glass-card-gradient {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E4E1E8;
+      box-shadow: 0 10px 30px rgba(27, 27, 32, 0.04);
+    }
+    .glass-card-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(30, 107, 255, 0.28), rgba(168, 66, 64, 0.22), rgba(34, 211, 238, 0.28));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card-hover {
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(30, 107, 255, 0.14);
+    }
+    .dashboard-bg {
+      background: linear-gradient(180deg, #FFF9F8 0%, #FFFFFF 38%, #F6F9FF 100%);
+    }
+  </style>
+</head>
+<body class="bg-background-abyss text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] dashboard-bg flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent Logged-In Top Navbar -->
+    <header class="sticky top-0 z-40 border-b border-outline bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-xl h-[72px] flex items-center justify-between gap-lg">
+        <!-- Brand Logo -->
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <i data-lucide="network" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">InterCollege Connect</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Home</a>
+          <a href="#explore" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Explore</a>
+          <a href="#placements" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Placements</a>
+          <a href="#upload" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Upload</a>
+          <a href="#profile" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Profile</a>
+        </nav>
+
+        <!-- Search Icon & Profile Avatar -->
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search resources and placements" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <a href="#profile" aria-label="Priya Nair profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            PN
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Top Welcome Banner & Profile Card -->
+      <section aria-label="Student welcome" class="glass-card-gradient rounded-lg p-lg sm:p-xl flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-lg">
+          <!-- Student Avatar -->
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary text-on-primary font-headline text-headline-md shrink-0">
+            PN
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Welcome back, Priya Nair
+              </h1>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-1 rounded-full bg-surface-container border border-outline text-primary">
+                <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Top Contributor</span>
+              </span>
+            </div>
+
+            <!-- Profile Metadata Row -->
+            <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="landmark" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">NUS Engineering</span>
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="code-2" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Computer Science</span>
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">3rd Year</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradient Quick Upload Button -->
+        <div class="shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-gradient-primary inline-flex items-center justify-center gap-sm px-lg py-3 rounded-full transition-transform duration-hover-glow ease-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quick Upload</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Row of Three Animated Stat Cards -->
+      <section aria-label="Student metrics" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- Stat Card 1 -->
+        <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+              <i data-lucide="file-up" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Total Uploaded Resources</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums" data-counter="24">24</p>
+            </div>
+          </div>
+          <!-- Trend Sparkline -->
+          <svg viewBox="0 0 88 36" class="w-20 h-9 shrink-0" aria-hidden="true">
+            <polyline fill="none" stroke="#1E6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="4,28 20,24 36,26 52,16 68,12 84,6"></polyline>
+          </svg>
+        </article>
+
+        <!-- Stat Card 2 -->
+        <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+              <i data-lucide="download-cloud" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Total Downloads</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums" data-counter="3842">3,842</p>
+            </div>
+          </div>
+          <!-- Trend Sparkline -->
+          <svg viewBox="0 0 88 36" class="w-20 h-9 shrink-0" aria-hidden="true">
+            <polyline fill="none" stroke="#A84240" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="4,30 20,26 36,18 52,20 68,10 84,4"></polyline>
+          </svg>
+        </article>
+
+        <!-- Stat Card 3 -->
+        <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+              <i data-lucide="bookmark" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Saved Resources</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums" data-counter="18">18</p>
+            </div>
+          </div>
+          <!-- Trend Sparkline -->
+          <svg viewBox="0 0 88 36" class="w-20 h-9 shrink-0" aria-hidden="true">
+            <polyline fill="none" stroke="#1E6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="4,24 20,22 36,24 52,18 68,14 84,8"></polyline>
+          </svg>
+        </article>
+      </section>
+
+      <!-- Main Area: Two Columns (Left Wide + Right Narrow) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column (Wide: 8 cols) -->
+        <section class="lg:col-span-8 flex flex-col gap-lg">
+          <!-- Resource Feed Tabs -->
+          <div role="tablist" aria-label="Resource feeds" class="flex flex-wrap items-center gap-sm border-b border-outline pb-sm">
+            <button id="tab-recent" role="tab" type="button" aria-selected="true" aria-controls="feed-recent" class="feed-tab px-md py-sm rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors duration-hover-glow">
+              Recently Uploaded
+            </button>
+            <button id="tab-trending" role="tab" type="button" aria-selected="false" aria-controls="feed-trending" class="feed-tab px-md py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-hover-glow">
+              Trending Resources
+            </button>
+            <button id="tab-recommended" role="tab" type="button" aria-selected="false" aria-controls="feed-recommended" class="feed-tab px-md py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-hover-glow">
+              Recommended for You
+            </button>
+          </div>
+
+          <!-- Tab Panel 1: Recently Uploaded (Visible by Default) -->
+          <div id="feed-recent" role="tabpanel" aria-labelledby="tab-recent" class="flex flex-col gap-md">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Graph Algorithms &amp; Dynamic Programming Cheatsheet</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">MIT Open Lab</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Data Structures</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1,240 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="file-code-2" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">OS Process Scheduling &amp; Deadlock Lab Pack</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">NUS Engineering</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Operating Systems</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">890 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">DBMS Indexing, B+ Trees &amp; Query Optimization</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">TU Munich</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">DBMS</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">745 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="file-spreadsheet" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Quantitative Aptitude &amp; Probability Drill Set</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">IIT Delhi</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Aptitude</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1,510 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Tab Panel 2: Trending Resources (Hidden by Default) -->
+          <div id="feed-trending" role="tabpanel" aria-labelledby="tab-trending" class="hidden flex-col gap-md">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">2026 System Design Interview Playbook</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">ETH Zurich</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Interview Questions</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">4,320 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Tab Panel 3: Recommended for You (Hidden by Default) -->
+          <div id="feed-recommended" role="tabpanel" aria-labelledby="tab-recommended" class="hidden flex-col gap-md">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-start gap-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container border border-outline text-primary shrink-0">
+                  <i data-lucide="file-code-2" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Blind 75 Annotated Solutions in C++ &amp; Python</h2>
+                  <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">NUS Engineering</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Coding Practice</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">2,980 downloads</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-2 rounded-full border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors duration-hover-glow shrink-0">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right Column (Narrow: 4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-lg">
+
+          <!-- Latest Placement Updates -->
+          <section class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Latest Placement Updates</h2>
+              <i data-lucide="briefcase" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            </header>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex items-start gap-sm pb-sm border-b border-outline-variant">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container border border-outline font-label text-label-sm text-primary shrink-0">
+                  ST
+                </span>
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Stripe — SWE Intern 2027</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Online assessment invites open for 3rd-year CS cohorts.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant shrink-0">Dec 07</span>
+              </div>
+
+              <div class="flex items-start gap-sm pb-sm border-b border-outline-variant">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container border border-outline font-label text-label-sm text-primary shrink-0">
+                  NV
+                </span>
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">NVIDIA — Systems Research</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Portfolio shortlist announced for partner campuses.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant shrink-0">Dec 05</span>
+              </div>
+
+              <div class="flex items-start gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container border border-outline font-label text-label-sm text-primary shrink-0">
+                  AT
+                </span>
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Atlassian — Backend Grad</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Updated interview prep guide added by alumni.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant shrink-0">Dec 03</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Saved Resources -->
+          <section class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Saved Resources</h2>
+              <i data-lucide="bookmark" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            </header>
+
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center justify-between gap-sm py-xs border-b border-outline-variant">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">SQL Window Functions Guide</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DBMS · MIT Open Lab</p>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              </li>
+              <li class="flex items-center justify-between gap-sm py-xs border-b border-outline-variant">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Trie &amp; Segment Tree Patterns</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Data Structures · IIT Delhi</p>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              </li>
+              <li class="flex items-center justify-between gap-sm py-xs">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Behavioral STAR Prompt Bank</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Placements · ETH Zurich</p>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Recently Viewed -->
+          <section class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Recently Viewed</h2>
+              <i data-lucide="history" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            </header>
+
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center justify-between gap-sm py-xs border-b border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Virtual Memory &amp; Paging Notes</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">2h ago</span>
+              </li>
+              <li class="flex items-center justify-between gap-sm py-xs border-b border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mock Aptitude Test #14</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Yesterday</span>
+              </li>
+              <li class="flex items-center justify-between gap-sm py-xs">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">REST API Security Checklist</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">3d ago</span>
+              </li>
+            </ul>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Interactive Tabs & Stat Counter Animation -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.feed-tab');
+      const panels = [
+        document.getElementById('feed-recent'),
+        document.getElementById('feed-trending'),
+        document.getElementById('feed-recommended'),
+      ];
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          panels.forEach((p) => {
+            p.classList.add('hidden');
+            p.classList.remove('flex');
+          });
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+          panels[idx].classList.remove('hidden');
+          panels[idx].classList.add('flex');
+        });
+      });
+
+      const counters = document.querySelectorAll('[data-counter]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      counters.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-counter'), 10);
+        const duration = 800;
+        const start = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target.toLocaleString();
+          }
+        };
+        requestAnimationFrame(step);
+      });
+    });
+  </script>
+
+
+</body></html>

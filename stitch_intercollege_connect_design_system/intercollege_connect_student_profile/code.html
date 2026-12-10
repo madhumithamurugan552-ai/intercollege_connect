@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterCollege Connect — Student Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-abyss': '#FFFFFF',
+        'background-horizon': '#FFF9F8',
+        'electric-blue': '#A84240',
+        'on-electric-blue': '#FFFFFF',
+        'cyber-cyan': '#C87C79',
+        'on-cyber-cyan': '#390A0B',
+        'neon-purple': '#8D4C49',
+        'on-neon-purple': '#FFFFFF',
+        'primary': '#A84240',
+        'on-primary': '#FFFFFF',
+        'secondary': '#AA6461',
+        'on-secondary': '#070707',
+        'tertiary': '#785654',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B20',
+        'surface-container': '#FFF5F4',
+        'on-surface-variant': '#5F5E64',
+        'outline': '#E4E1E8',
+        'outline-variant': '#F0ECEB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #1E6BFF 0%, #0054D7 55%, #007687 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(30, 107, 255, 0.22);
+    }
+    .btn-gradient-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #236DFF 0%, #1E6BFF 50%, #008395 100%);
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.32);
+      transform: translateY(-1px);
+    }
+    .glass-card-gradient {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E4E1E8;
+      box-shadow: 0 10px 30px rgba(27, 27, 32, 0.04);
+    }
+    .glass-card-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(30, 107, 255, 0.24), rgba(168, 66, 64, 0.18), rgba(34, 211, 238, 0.24));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card-hover {
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(30, 107, 255, 0.12);
+    }
+    .input-blue-cyan-focus:focus {
+      border-color: #1E6BFF;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+      outline: none;
+    }
+    .profile-bg {
+      background: linear-gradient(180deg, #FFF9F8 0%, #FFFFFF 35%, #F6F9FF 100%);
+    }
+  </style>
+</head>
+<body class="bg-background-abyss text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] profile-bg flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent Logged-In Top Navbar -->
+    <header class="sticky top-0 z-40 border-b border-outline bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-xl h-[72px] flex items-center justify-between gap-lg">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <i data-lucide="network" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">InterCollege Connect</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Home</a>
+          <a href="../explore/ExploreResources.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Explore</a>
+          <a href="../placements/PlacementHub.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Placements</a>
+          <a href="../upload/UploadResource.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-hover-glow">Upload</a>
+          <a href="#" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Profile</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search resources and placements" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <a href="#" aria-label="Priya Nair profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            PN
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Profile Header Card -->
+      <section class="glass-card-gradient rounded-lg p-lg sm:p-xl flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-lg">
+          <!-- Large Avatar with Edit Icon -->
+          <div class="relative w-20 h-20 shrink-0">
+            <div class="w-20 h-20 rounded-full bg-primary text-on-primary font-headline text-headline-lg flex items-center justify-center">
+              PN
+            </div>
+            <button type="button" aria-label="Edit profile avatar" class="absolute -bottom-1 -right-1 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary shadow-sm">
+              <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Priya Nair
+              </h1>
+              <span class="inline-flex items-center gap-xs px-md py-1 rounded-full bg-surface-container border border-outline text-primary">
+                <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Gold Contributor</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-1 rounded-full bg-surface border border-outline text-on-surface-variant">
+                Rank #4 Global
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="landmark" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">NUS Engineering</span>
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="code-2" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Computer Science</span>
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">3rd Year</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Stats Row -->
+        <div class="grid grid-cols-3 gap-lg border-t lg:border-t-0 lg:border-l border-outline-variant pt-md lg:pt-0 lg:pl-xl shrink-0">
+          <div class="text-center">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">24</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Uploads</p>
+          </div>
+          <div class="text-center">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3,842</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Downloads</p>
+          </div>
+          <div class="text-center">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">618</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Likes</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Area: Tabs Content (8 cols) + Contributor Leaderboard (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column (8 cols) -->
+        <section class="lg:col-span-8 flex flex-col gap-lg">
+          <!-- Profile Tabs -->
+          <div role="tablist" aria-label="Profile sections" class="flex flex-wrap items-center gap-sm border-b border-outline pb-sm">
+            <button role="tab" type="button" aria-selected="true" data-profile-tab="panel-uploads" class="profile-tab px-md py-sm rounded-full font-label text-label-lg bg-primary text-on-primary transition-colors">My Uploads</button>
+            <button role="tab" type="button" aria-selected="false" data-profile-tab="panel-bookmarks" class="profile-tab px-md py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Bookmarks</button>
+            <button role="tab" type="button" aria-selected="false" data-profile-tab="panel-recent" class="profile-tab px-md py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Recently Viewed</button>
+            <button role="tab" type="button" aria-selected="false" data-profile-tab="panel-settings" class="profile-tab px-md py-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Settings</button>
+          </div>
+
+          <!-- Tab 1: My Uploads (Visible by Default) -->
+          <div id="panel-uploads" role="tabpanel" class="profile-panel flex flex-col gap-md">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Lecture Notes</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">Dec 02 · 890 downloads</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">OS Process Scheduling &amp; Deadlock Lab Pack</h2>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+                  <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i> Edit
+                </button>
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:border-error hover:text-error">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i> Delete
+                </button>
+              </div>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Coding Practice</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">Nov 24 · 2,980 downloads</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Blind 75 Annotated Solutions (C++ &amp; Python)</h2>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+                  <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i> Edit
+                </button>
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:border-error hover:text-error">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i> Delete
+                </button>
+              </div>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Cheatsheets</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">Nov 12 · 1,140 downloads</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SQL Window Functions &amp; Indexing Cheatsheet</h2>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+                  <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i> Edit
+                </button>
+                <button type="button" class="inline-flex items-center gap-xs px-md py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:border-error hover:text-error">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i> Delete
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tab 2: Bookmarks (Hidden) -->
+          <div id="panel-bookmarks" role="tabpanel" class="profile-panel hidden grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div>
+                <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Data Structures</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-xs">Graph Algorithms &amp; DP Cheatsheet</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">MIT Open Lab · 1,240 downloads</p>
+              </div>
+              <button type="button" class="btn-gradient-primary w-fit px-lg py-2 rounded-full font-label text-label-sm">Download</button>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div>
+                <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Placements</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-xs">2026 System Design Interview Playbook</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ETH Zurich · 4,320 downloads</p>
+              </div>
+              <button type="button" class="btn-gradient-primary w-fit px-lg py-2 rounded-full font-label text-label-sm">Download</button>
+            </article>
+          </div>
+
+          <!-- Tab 3: Recently Viewed (Hidden) -->
+          <div id="panel-recent" role="tabpanel" class="profile-panel hidden grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div>
+                <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Operating Systems</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-xs">Virtual Memory &amp; Paging Notes</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Viewed 2 hours ago · TU Munich</p>
+              </div>
+              <button type="button" class="btn-gradient-primary w-fit px-lg py-2 rounded-full font-label text-label-sm">Open</button>
+            </article>
+
+            <article class="glass-card-gradient glass-card-hover rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div>
+                <span class="px-sm py-0.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-primary">Aptitude</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-xs">Mock Aptitude Test #14</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Viewed yesterday · IIT Delhi</p>
+              </div>
+              <button type="button" class="btn-gradient-primary w-fit px-lg py-2 rounded-full font-label text-label-sm">Open</button>
+            </article>
+          </div>
+
+          <!-- Tab 4: Settings (Hidden) -->
+          <div id="panel-settings" role="tabpanel" class="profile-panel hidden flex-col gap-lg">
+            <!-- Edit Details Form -->
+            <form class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Profile Details</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">Full Name</span>
+                  <input type="text" value="Priya Nair" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">College</span>
+                  <input type="text" value="NUS Engineering" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">University</span>
+                  <input type="text" value="National University of Singapore" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">Department</span>
+                  <input type="text" value="Computer Science" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">Degree</span>
+                  <select class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                    <option selected>B.Tech / B.E.</option>
+                    <option>B.Sc.</option>
+                    <option>M.Tech / M.S.</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface">Academic Year</span>
+                  <select class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option selected>3rd Year</option>
+                    <option>4th Year</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="btn-gradient-primary w-fit px-lg py-2 rounded-full font-label text-label-sm">Save Changes</button>
+            </form>
+
+            <!-- Change Password & Theme Toggle -->
+            <div class="glass-card-gradient rounded-lg p-lg flex flex-col gap-lg">
+              <div class="flex flex-col gap-md">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Change Password</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                  <input type="password" placeholder="Current password" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                  <input type="password" placeholder="New password" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                  <input type="password" placeholder="Confirm password" class="input-blue-cyan-focus w-full px-md py-2 rounded-md bg-surface border border-outline text-body-md text-on-surface">
+                </div>
+              </div>
+
+              <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Appearance Theme</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Switch between Light and Dark interface modes</p>
+                </div>
+                <div class="inline-grid grid-cols-2 p-xs rounded-full bg-surface-container border border-outline">
+                  <button type="button" class="px-md py-1 rounded-full font-label text-label-sm bg-primary text-on-primary">Light</button>
+                  <button type="button" class="px-md py-1 rounded-full font-label text-label-sm text-on-surface-variant">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legal Links & Account Actions -->
+            <div class="glass-card-gradient rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex flex-wrap items-center gap-lg">
+                <a href="#privacy" class="font-label text-label-sm text-primary hover:underline">Privacy Policy</a>
+                <a href="#terms" class="font-label text-label-sm text-primary hover:underline">Terms</a>
+                <a href="#support" class="font-label text-label-sm text-primary hover:underline">Support / Feedback</a>
+              </div>
+
+              <div class="flex items-center gap-sm">
+                <a href="../auth/Auth.html" class="px-lg py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface hover:border-primary">Logout</a>
+                <button id="btn-delete-account" type="button" class="px-lg py-2 rounded-full border border-error bg-surface font-label text-label-sm text-error hover:bg-error hover:text-on-error transition-colors">
+                  Delete Account
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Column: Personal Profile Details & Contributor Leaderboard (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-lg">
+          <!-- Personal Profile Details Card -->
+          <section aria-labelledby="personal-details-heading" class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+              <h2 id="personal-details-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Personal Profile Details</h2>
+              <button type="button" onclick="document.querySelector(&#39;[data-profile-tab=&#34;panel-settings&#34;]&#39;).click()" class="inline-flex items-center gap-xs font-label text-label-sm text-primary hover:underline">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Edit</span>
+              </button>
+            </header>
+
+            <dl class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">Email</dt>
+                <dd class="font-mono text-mono-sm text-on-surface text-right">priya.nair@nus.edu.sg</dd>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">University</dt>
+                <dd class="font-body text-body-md text-on-surface text-right">National University of Singapore</dd>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">Degree</dt>
+                <dd class="font-body text-body-md text-on-surface text-right">B.Tech / B.E.</dd>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">Academic Year</dt>
+                <dd class="font-body text-body-md text-on-surface text-right">3rd Year (Sem 6)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">Student ID</dt>
+                <dd class="font-mono text-mono-sm text-primary text-right tabular-nums">NUS-CS-2023-0418</dd>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <dt class="font-label text-label-sm text-on-surface-variant">Member Since</dt>
+                <dd class="font-mono text-mono-sm text-on-surface-variant text-right tabular-nums">Sep 2023</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Top 5 Contributor Leaderboard -->
+          <aside class="glass-card-gradient rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Contributor Leaderboard</h2>
+              <i data-lucide="trophy" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            </header>
+
+            <ol class="flex flex-col gap-md">
+              <li class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-primary w-5">#1</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-sm">AC</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Alex Chen</p>
+                    <p class="font-label text-label-sm text-on-surface-variant">MIT Open Lab</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">42 uploads</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-primary w-5">#2</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">EM</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Elena Meier</p>
+                    <p class="font-label text-label-sm text-on-surface-variant">ETH Zurich</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">36 uploads</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-primary w-5">#3</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">RS</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Rohan Sharma</p>
+                    <p class="font-label text-label-sm text-on-surface-variant">IIT Delhi</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">29 uploads</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-sm p-xs rounded-md bg-surface-container border border-outline">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-primary w-5">#4</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-sm">PN</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Priya Nair (You)</p>
+                    <p class="font-label text-label-sm text-on-surface-variant">NUS Engineering</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">24 uploads</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-primary w-5">#5</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-primary font-label text-label-sm">LW</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Lukas Weber</p>
+                    <p class="font-label text-label-sm text-on-surface-variant">TU Munich</p>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">19 uploads</span>
+              </li>
+            </ol>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Delete Account Confirmation Modal (Hidden by Default) -->
+    <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm p-lg flex items-center justify-center">
+      <div class="w-full max-w-md glass-card-gradient rounded-lg p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm text-error">
+          <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+          <h2 id="delete-modal-title" class="font-headline text-title-lg text-on-surface">Delete your account?</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">
+          This permanently removes your profile, saved bookmarks, and contribution history. This action cannot be undone.
+        </p>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button id="btn-cancel-delete" type="button" class="px-lg py-2 rounded-full border border-outline bg-surface font-label text-label-sm text-on-surface">Cancel</button>
+          <button type="button" class="px-lg py-2 rounded-full bg-error text-on-error font-label text-label-sm">Confirm Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Profile Tabs & Delete Modal -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.profile-tab');
+      const panels = document.querySelectorAll('.profile-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-profile-tab');
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          panels.forEach((p) => {
+            p.classList.add('hidden');
+            p.classList.remove('flex', 'grid');
+          });
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          const active = document.getElementById(targetId);
+          active.classList.remove('hidden');
+          if (targetId === 'panel-bookmarks' || targetId === 'panel-recent') {
+            active.classList.add('grid');
+          } else {
+            active.classList.add('flex');
+          }
+        });
+      });
+
+      const deleteBtn = document.getElementById('btn-delete-account');
+      const deleteModal = document.getElementById('delete-modal');
+      const cancelDelete = document.getElementById('btn-cancel-delete');
+
+      deleteBtn.addEventListener('click', () => deleteModal.classList.remove('hidden'));
+      cancelDelete.addEventListener('click', () => deleteModal.classList.add('hidden'));
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) deleteModal.classList.add('hidden');
+      });
+    });
+  </script>
+
+
+</body></html>

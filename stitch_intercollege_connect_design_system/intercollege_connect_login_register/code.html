@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterCollege Connect — Login &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-abyss': '#FFFFFF',
+        'background-horizon': '#FFF9F8',
+        'electric-blue': '#A84240',
+        'on-electric-blue': '#FFFFFF',
+        'cyber-cyan': '#C87C79',
+        'on-cyber-cyan': '#390A0B',
+        'neon-purple': '#8D4C49',
+        'on-neon-purple': '#FFFFFF',
+        'primary': '#A84240',
+        'on-primary': '#FFFFFF',
+        'secondary': '#AA6461',
+        'on-secondary': '#070707',
+        'tertiary': '#785654',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B20',
+        'surface-container': '#FFF5F4',
+        'on-surface-variant': '#5F5E64',
+        'outline': '#E4E1E8',
+        'outline-variant': '#F0ECEB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #1E6BFF 0%, #0054D7 55%, #007687 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(30, 107, 255, 0.24);
+    }
+    .btn-gradient-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #236DFF 0%, #1E6BFF 50%, #008395 100%);
+      box-shadow: 0 8px 26px rgba(34, 211, 238, 0.34);
+      transform: translateY(-1px);
+    }
+    .glass-auth-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid #E4E1E8;
+      box-shadow: 0 20px 50px rgba(27, 27, 32, 0.06);
+    }
+    .brand-panel-bg {
+      background: linear-gradient(155deg, #FFF5F4 0%, #FFFFFF 55%, #F0F6FF 100%);
+    }
+    .input-blue-cyan-focus:focus {
+      border-color: #1E6BFF;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+      outline: none;
+    }
+    .network-line {
+      stroke-dasharray: 8 6;
+      animation: flowLine 14s linear infinite;
+    }
+    .network-line-reverse {
+      stroke-dasharray: 6 6;
+      animation: flowLine 18s linear infinite reverse;
+    }
+    @keyframes flowLine {
+      to { stroke-dashoffset: -140; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .network-line, .network-line-reverse {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background-abyss text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Half: Brand Panel -->
+    <aside class="lg:col-span-6 brand-panel-bg border-b lg:border-b-0 lg:border-r border-outline p-xl lg:p-2xl flex flex-col justify-between gap-xl relative overflow-hidden">
+      <!-- Brand Logo & Tagline -->
+      <div class="relative z-10 flex flex-col gap-md max-w-lg">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <i data-lucide="network" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">InterCollege Connect</span>
+        </a>
+
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance pt-sm">
+          Share What You Know. Learn What Others Know. Grow Together.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Join peers across 148+ partner campuses sharing verified study guides, placement roadmaps, and real interview insights.
+        </p>
+      </div>
+
+      <!-- Glowing Network Illustration -->
+      <div class="relative z-10 glass-auth-card rounded-xl p-lg flex items-center justify-center min-h-[340px]">
+        <svg viewBox="0 0 480 320" class="w-full h-auto max-w-[460px]" aria-label="Glowing network illustration connecting students and campuses">
+          <defs>
+            <linearGradient id="authLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E6BFF"></stop>
+              <stop offset="100%" stop-color="#22D3EE"></stop>
+            </linearGradient>
+            <linearGradient id="authWarmGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A84240"></stop>
+              <stop offset="100%" stop-color="#1E6BFF"></stop>
+            </linearGradient>
+            <filter id="authGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Orbit Rings -->
+          <ellipse cx="240" cy="160" rx="175" ry="102" fill="none" stroke="url(#authLineGrad)" stroke-width="1" stroke-opacity="0.28" transform="rotate(-12 240 160)"></ellipse>
+          <ellipse cx="240" cy="160" rx="130" ry="76" fill="none" stroke="url(#authWarmGrad)" stroke-width="1" stroke-opacity="0.24" transform="rotate(15 240 160)"></ellipse>
+
+          <!-- Animated Glowing Links -->
+          <path d="M240 160 L96 74" stroke="url(#authLineGrad)" stroke-width="2" class="network-line" filter="url(#authGlow)"></path>
+          <path d="M240 160 L384 74" stroke="url(#authWarmGrad)" stroke-width="2" class="network-line-reverse" filter="url(#authGlow)"></path>
+          <path d="M240 160 L96 246" stroke="url(#authWarmGrad)" stroke-width="2" class="network-line-reverse" filter="url(#authGlow)"></path>
+          <path d="M240 160 L384 246" stroke="url(#authLineGrad)" stroke-width="2" class="network-line" filter="url(#authGlow)"></path>
+          <path d="M96 74 L384 74" stroke="url(#authLineGrad)" stroke-width="1" stroke-opacity="0.35" class="network-line"></path>
+          <path d="M96 246 L384 246" stroke="url(#authWarmGrad)" stroke-width="1" stroke-opacity="0.35" class="network-line-reverse"></path>
+
+          <!-- Glowing Nodes -->
+          <circle cx="240" cy="160" r="24" fill="#1E6BFF" filter="url(#authGlow)"></circle>
+          <circle cx="96" cy="74" r="14" fill="#FFFFFF" stroke="#1E6BFF" stroke-width="2" filter="url(#authGlow)"></circle>
+          <circle cx="384" cy="74" r="14" fill="#FFFFFF" stroke="#A84240" stroke-width="2" filter="url(#authGlow)"></circle>
+          <circle cx="96" cy="246" r="14" fill="#FFFFFF" stroke="#A84240" stroke-width="2" filter="url(#authGlow)"></circle>
+          <circle cx="384" cy="246" r="14" fill="#FFFFFF" stroke="#1E6BFF" stroke-width="2" filter="url(#authGlow)"></circle>
+        </svg>
+
+        <!-- Floating Campus Labels -->
+        <div class="absolute top-6 left-6 bg-surface border border-outline rounded-md px-md py-xs flex items-center gap-xs">
+          <i data-lucide="landmark" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Verified Campuses</span>
+        </div>
+        <div class="absolute bottom-6 right-6 bg-surface border border-outline rounded-md px-md py-xs flex items-center gap-xs">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Career Placements</span>
+        </div>
+      </div>
+
+      <!-- Subtle Footer Note -->
+      <p data-design-text-token="label-sm" class="relative z-10 font-label text-label-sm text-on-surface-variant">
+        Academic verification powered by institutional email domains.
+      </p>
+    </aside>
+
+    <!-- Right Half: Centered Glass Auth Card -->
+    <main class="lg:col-span-6 bg-background-horizon p-lg sm:p-xl lg:p-2xl flex items-center justify-center">
+      <div class="w-full max-w-xl glass-auth-card rounded-lg p-lg sm:p-xl flex flex-col gap-lg">
+
+        <!-- Auth Mode Tabs (Login / Register) -->
+        <div id="auth-tabs" role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-xs rounded-full bg-surface-container border border-outline-variant">
+          <button id="tab-login" role="tab" type="button" aria-selected="true" aria-controls="panel-login" class="py-sm px-md rounded-full font-label text-label-lg bg-surface text-on-surface border border-outline transition-colors duration-hover-glow">
+            Login
+          </button>
+          <button id="tab-register" role="tab" type="button" aria-selected="false" aria-controls="panel-register" class="py-sm px-md rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-hover-glow">
+            Register
+          </button>
+        </div>
+
+        <!-- Login Panel -->
+        <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="flex flex-col gap-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome back</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sign in with your college email to continue.</p>
+          </div>
+
+          <!-- Email Field -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email</span>
+            <input type="email" required placeholder="alex.chen@mit.edu" class="input-blue-cyan-focus w-full px-md py-3 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant transition-shadow duration-hover-glow">
+          </label>
+
+          <!-- Password Field with Show/Hide Icon -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="login-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Password</label>
+              <button id="btn-forgot-trigger" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                Forgot password?
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required placeholder="Enter your password" class="input-blue-cyan-focus w-full pl-md pr-12 py-3 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant transition-shadow duration-hover-glow">
+              <button id="toggle-login-password" type="button" aria-label="Show password" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Gradient Login Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="btn-gradient-primary w-full inline-flex items-center justify-center px-lg py-3 rounded-full transition-transform duration-hover-glow ease-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login</span>
+          </button>
+        </form>
+
+        <!-- Register Panel (Hidden by Default) -->
+        <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="hidden flex-col gap-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create your student account</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Connect your campus profile to share and discover resources.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Full Name</span>
+              <input type="text" required placeholder="Priya Nair" class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Email</span>
+              <input type="email" required placeholder="priya@nus.edu.sg" class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Password</span>
+              <input type="password" required placeholder="Min. 8 characters" class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">College Name</span>
+              <input type="text" required placeholder="School of Computing" class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">University Name</span>
+              <input type="text" required placeholder="National University of Singapore" class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Department</span>
+              <select required class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface">
+                <option value>Select department</option>
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+                <option>Electronics &amp; Communication</option>
+                <option>Data Science &amp; AI</option>
+                <option>Mechanical Engineering</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Degree</span>
+              <select required class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface">
+                <option value>Select degree</option>
+                <option>B.Tech / B.E.</option>
+                <option>B.Sc.</option>
+                <option>M.Tech / M.S.</option>
+                <option>MCA</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Current Academic Year</span>
+              <select required class="input-blue-cyan-focus w-full px-md py-2.5 rounded-md bg-surface border border-outline text-on-surface">
+                <option value>Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <label class="flex items-center gap-sm cursor-pointer">
+            <input type="checkbox" required class="w-4 h-4 rounded border-outline text-primary focus:ring-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              I agree to the <a href="#terms" class="text-primary hover:underline">Terms</a> and <a href="#privacy" class="text-primary hover:underline">Privacy Policy</a>
+            </span>
+          </label>
+
+          <!-- Gradient Create Account Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="btn-gradient-primary w-full inline-flex items-center justify-center px-lg py-3 rounded-full transition-transform duration-hover-glow ease-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+          </button>
+
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">
+            Check your email to verify your account.
+          </p>
+        </form>
+
+        <!-- Forgot Password State (Hidden by Default) -->
+        <form id="panel-forgot" class="hidden flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <button id="btn-back-to-login" type="button" class="inline-flex items-center gap-xs w-fit font-label text-label-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Back to Login</span>
+            </button>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface pt-xs">Reset your password</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Enter your registered college email and we’ll send a reset link.</p>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email</span>
+            <input type="email" required placeholder="alex.chen@mit.edu" class="input-blue-cyan-focus w-full px-md py-3 rounded-md bg-surface border border-outline text-on-surface placeholder-on-surface-variant transition-shadow duration-hover-glow">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="btn-gradient-primary w-full inline-flex items-center justify-center px-lg py-3 rounded-full transition-transform duration-hover-glow ease-hover-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send reset link</span>
+          </button>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Interactive Tab & Password Visibility Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const authTabs = document.getElementById('auth-tabs');
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+      const panelForgot = document.getElementById('panel-forgot');
+      const btnForgot = document.getElementById('btn-forgot-trigger');
+      const btnBackLogin = document.getElementById('btn-back-to-login');
+      const togglePassword = document.getElementById('toggle-login-password');
+      const loginPassword = document.getElementById('login-password');
+
+      function showPanel(mode) {
+        panelLogin.classList.add('hidden');
+        panelLogin.classList.remove('flex');
+        panelRegister.classList.add('hidden');
+        panelRegister.classList.remove('flex');
+        panelForgot.classList.add('hidden');
+        panelForgot.classList.remove('flex');
+
+        if (mode === 'forgot') {
+          authTabs.classList.add('hidden');
+          panelForgot.classList.remove('hidden');
+          panelForgot.classList.add('flex');
+          return;
+        }
+
+        authTabs.classList.remove('hidden');
+        const activeClasses = ['bg-surface', 'text-on-surface', 'border', 'border-outline'];
+        const inactiveClasses = ['text-on-surface-variant'];
+
+        if (mode === 'login') {
+          panelLogin.classList.remove('hidden');
+          panelLogin.classList.add('flex');
+          tabLogin.setAttribute('aria-selected', 'true');
+          tabRegister.setAttribute('aria-selected', 'false');
+          tabLogin.classList.add(...activeClasses);
+          tabLogin.classList.remove(...inactiveClasses);
+          tabRegister.classList.remove(...activeClasses);
+          tabRegister.classList.add(...inactiveClasses);
+        } else {
+          panelRegister.classList.remove('hidden');
+          panelRegister.classList.add('flex');
+          tabRegister.setAttribute('aria-selected', 'true');
+          tabLogin.setAttribute('aria-selected', 'false');
+          tabRegister.classList.add(...activeClasses);
+          tabRegister.classList.remove(...inactiveClasses);
+          tabLogin.classList.remove(...activeClasses);
+          tabLogin.classList.add(...inactiveClasses);
+        }
+      }
+
+      tabLogin.addEventListener('click', () => showPanel('login'));
+      tabRegister.addEventListener('click', () => showPanel('register'));
+      btnForgot.addEventListener('click', () => showPanel('forgot'));
+      btnBackLogin.addEventListener('click', () => showPanel('login'));
+
+      togglePassword.addEventListener('click', () => {
+        const isPassword = loginPassword.getAttribute('type') === 'password';
+        loginPassword.setAttribute('type', isPassword ? 'text' : 'password');
+        togglePassword.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        togglePassword.innerHTML = isPassword
+          ? '<i data-lucide="eye-off" class="w-4 h-4" aria-hidden="true"></i>'
+          : '<i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>';
+        lucide.createIcons();
+      });
+    });
+  </script>
+
+
+</body></html>
