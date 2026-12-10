@@ -92,4 +92,5 @@ The client and API are separate services. Apply the Supabase migration first, co
 Use the same deployed API URL in `VITE_API_URL` for either client host. Supabase is the only supported database target; no MongoDB/Atlas configuration is required.
 #   i n t e r c o l l e g e _ c o n n e c t  
  #   i n t e r c o l l e g e _ c o n n e c t  
+ #   i n t e r c o l l e g e _ c o n n e c t  
  
