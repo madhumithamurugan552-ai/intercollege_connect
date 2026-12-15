@@ -2,8 +2,12 @@ import nodemailer from 'nodemailer';
 
 let transport;
 
+export function isMailTransportConfigured() {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD);
+}
+
 export function getMailTransport() {
-  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASSWORD) {
+  if (!isMailTransportConfigured()) {
     throw new Error('SMTP_HOST, SMTP_USER, and SMTP_PASSWORD must be configured to send email');
   }
 

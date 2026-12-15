@@ -307,6 +307,7 @@ export default function ExplorePage() {
                       onToggle={toggleResource}
                       onDownload={handleDownload}
                       downloading={downloadingId === resource._id}
+                      showContributorAvatar={false}
                     />
                   ))}
                 </div>

@@ -7,9 +7,9 @@ import {
   FileUp,
   FolderKanban,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   Menu,
-  Network,
   Search,
   ShieldAlert,
   Users,
@@ -21,6 +21,7 @@ import api from '../services/api';
 const navigation = [
   { key: 'overview', label: 'Overview', path: '/admin', icon: LayoutDashboard },
   { key: 'students', label: 'Students', path: '/admin/students', icon: Users },
+  { key: 'audit-logs', label: 'Audit Log', path: '/admin/audit-log', icon: ListChecks },
   { key: 'colleges', label: 'Colleges', path: '/admin/colleges', icon: Building2 },
   { key: 'uploads', label: 'Uploads', path: '/admin/uploads', icon: FileUp },
   { key: 'reports', label: 'Reports', path: '/admin/reports', icon: ShieldAlert },
@@ -74,7 +75,7 @@ export default function AdminLayout() {
       <aside className={`admin-sidebar${sidebarOpen ? ' admin-sidebar-open' : ''}`}>
         <div className="admin-brand">
           <Link to="/" className="admin-brand-link" onClick={closeSidebar}>
-            <span className="admin-brand-mark"><Network size={20} /></span>
+            <span className="admin-brand-mark"><img className="brand-logo" src="/logo.webp" alt="" /></span>
             <span>
               <strong>InterCollege</strong>
               <small>ADMIN CONSOLE</small>

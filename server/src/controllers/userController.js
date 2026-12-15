@@ -1,13 +1,19 @@
 import bcrypt from 'bcryptjs';
 import { randomUUID } from 'node:crypto';
-import cloudinary from '../config/cloudinary.js';
 import { callRpc, deleteRows, eq, insertRows, selectRows, updateRows } from '../config/supabase.js';
 import { publicUserSelect, resourceSelect, addInteractions } from '../utils/supabaseQueries.js';
 import { findOrCreateCollege } from '../utils/catalog.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
-import { deleteCloudinaryAsset } from '../utils/cloudinaryAsset.js';
+import {
+  deleteStoredAvatar,
+  deleteStoredResource,
+  isSupabaseAvatar,
+  isSupabaseResource,
+  uploadStorageObject
+} from '../utils/supabaseStorage.js';
 import { supportedAvatarTypes } from '../middleware/avatarUpload.js';
+import { compressAvatarImage } from '../utils/imageCompression.js';
 import { logError } from '../utils/logger.js';
 
 const safeUser = (user) => ({
@@ -44,27 +50,13 @@ function validateAvatarSignature(file) {
 
 async function uploadAvatar(file) {
   validateAvatarSignature(file);
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream({
-      resource_type: 'image',
-      folder: 'intercollege/avatars',
-      public_id: randomUUID(),
-      unique_filename: false,
-      overwrite: false
-    }, (error, result) => {
-      if (error) {
-        logError('Cloudinary avatar upload failed', error);
-        reject(new AppError('The avatar could not be uploaded. Please try again.', 502));
-        return;
-      }
-      if (!result?.secure_url || !result?.public_id) {
-        reject(new AppError('Cloudinary did not return a valid avatar file.', 502));
-        return;
-      }
-      resolve(result);
-    });
-    stream.end(file.buffer);
-  });
+  const { buffer, contentType } = await compressAvatarImage(file.buffer, file.mimetype);
+  const extension = contentType === 'image/webp' ? 'webp'
+    : contentType === 'image/gif' ? 'gif'
+      : contentType === 'image/png' ? 'png' : 'jpg';
+  const path = `${randomUUID()}.${extension}`;
+  const stored = await uploadStorageObject('profile-avatars', path, buffer, contentType);
+  return { ...stored, public_id: stored.path, secure_url: stored.publicUrl };
 }
 
 export const updateProfile = asyncHandler(async (req, res) => {
@@ -106,7 +98,7 @@ export const updatePassword = asyncHandler(async (req, res) => {
 export const uploadProfileAvatar = asyncHandler(async (req, res) => {
   if (!req.file) throw new AppError('Choose an avatar image to upload.', 400);
   const [user] = await selectRows('users', {
-    select: 'id,avatar_public_id',
+    select: 'id,avatar,avatar_public_id',
     filters: { id: eq(req.user.id) },
     limit: 1
   });
@@ -120,13 +112,15 @@ export const uploadProfileAvatar = asyncHandler(async (req, res) => {
     });
   } catch (error) {
     try {
-      await deleteCloudinaryAsset(uploaded.public_id, 'image');
+      await deleteStoredAvatar(uploaded.publicUrl, uploaded.path);
     } catch (cleanupError) {
-      logError('Could not clean up an unrecorded avatar upload', cleanupError);
+      logError('Could not clean up an unrecorded Supabase Storage avatar', cleanupError);
     }
     throw error;
   }
-  if (user.avatarPublicId) await deleteCloudinaryAsset(user.avatarPublicId, 'image');
+  if (isSupabaseAvatar(user.avatar, user.avatarPublicId)) {
+    await deleteStoredAvatar(user.avatar, user.avatarPublicId);
+  }
   const [updated] = await selectRows('users', {
     select: publicUserSelect,
     filters: { id: eq(user.id) },
@@ -206,7 +200,7 @@ export const createSupportFeedback = asyncHandler(async (req, res) => {
 
 export const deleteMyAccount = asyncHandler(async (req, res) => {
   const [user] = await selectRows('users', {
-    select: 'id,password_hash,avatar_public_id',
+    select: 'id,password_hash,avatar,avatar_public_id',
     filters: { id: eq(req.user.id) },
     limit: 1
   });
@@ -214,21 +208,27 @@ export const deleteMyAccount = asyncHandler(async (req, res) => {
     throw new AppError('Password is incorrect.', 400);
   }
 
+  if (user.avatarPublicId && !isSupabaseAvatar(user.avatar, user.avatarPublicId)) {
+    throw new AppError('The older profile image must be migrated from its previous storage provider before this account can be deleted.', 409);
+  }
+  const resources = [];
   let offset = 0;
   while (true) {
-    const resources = await selectRows('resources', {
-      select: 'public_id',
+    const batch = await selectRows('resources', {
+      select: 'id,public_id,file_url',
       filters: { uploader_id: eq(user.id) },
       limit: 1000,
       offset
     });
-    for (const resource of resources) {
-      await deleteCloudinaryAsset(resource.publicId, 'raw');
-    }
-    if (resources.length < 1000) break;
-    offset += resources.length;
+    resources.push(...batch);
+    if (batch.length < 1000) break;
+    offset += batch.length;
   }
-  if (user.avatarPublicId) await deleteCloudinaryAsset(user.avatarPublicId, 'image');
+  if (resources.some((resource) => !isSupabaseResource(resource))) {
+    throw new AppError('Some older files must be migrated from their previous storage provider before this account can be deleted.', 409);
+  }
+  for (const resource of resources) await deleteStoredResource(resource);
+  if (user.avatarPublicId) await deleteStoredAvatar(user.avatar, user.avatarPublicId);
 
   await deleteRows('users', { id: eq(user.id) });
   res.json({ success: true, message: 'Your account and personal data have been deleted.' });

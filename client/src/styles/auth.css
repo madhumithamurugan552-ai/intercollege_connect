@@ -42,12 +42,13 @@
 }
 .auth-brand-mark {
   display: inline-grid;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  color: #fff;
+  overflow: hidden;
+  border: 1px solid rgba(168, 66, 64, .2);
   border-radius: 12px;
-  background: var(--auth-primary);
+  background: #fcf9f4;
 }
 .auth-brand-copy { max-width: 560px; }
 .auth-brand-copy .eyebrow {

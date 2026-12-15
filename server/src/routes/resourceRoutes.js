@@ -8,6 +8,7 @@ import {
   deleteComment,
   downloadResource,
   getResource,
+  getResourceFile,
   likeResource,
   listMyResources,
   listComments,
@@ -89,6 +90,7 @@ router.delete('/:id', authenticate, param('id').isUUID().withMessage('Invalid re
   requireResourceOwner, deleteResource);
 router.delete('/comments/:commentId', authenticate,
   param('commentId').isUUID().withMessage('Invalid comment ID'), validate, deleteComment);
+router.get('/:id/file', resourceIdValidation, getResourceFile);
 router.get('/:id/preview', resourceIdValidation, optionalAuthenticate, previewResource);
 router.get('/:id/download', resourceIdValidation, authenticate, downloadResource);
 router.get('/:id/comments', resourceIdValidation, listComments);

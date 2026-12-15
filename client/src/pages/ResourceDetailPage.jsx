@@ -249,7 +249,13 @@ export default function ResourceDetailPage() {
               <span>{fileLabel}</span>
             </div>
             {inlinePreview ? (
-              <iframe className="resource-preview-frame" title={`Preview: ${resource.title}`} src={previewUrl} sandbox="allow-same-origin" referrerPolicy="no-referrer" />
+              <iframe
+                className="resource-preview-frame"
+                title={`Preview: ${resource.title}`}
+                src={previewUrl}
+                sandbox={resource.fileType === 'application/pdf' ? undefined : 'allow-same-origin'}
+                referrerPolicy="no-referrer"
+              />
             ) : (
               <div className="resource-file-prompt">
                 <span className="resource-file-icon"><FileText size={31} /></span>

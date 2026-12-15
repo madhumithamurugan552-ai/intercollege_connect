@@ -38,6 +38,7 @@ export default function App() {
       <Route path="admin" element={<AdminRoute><Suspense fallback={<Loader label="Loading admin console" />}><AdminLayout /></Suspense></AdminRoute>}>
         <Route index element={<Page component={AdminPage} section="overview" />} />
         <Route path="students" element={<Page component={AdminPage} section="students" />} />
+        <Route path="audit-log" element={<Page component={AdminPage} section="audit-logs" />} />
         <Route path="colleges" element={<Page component={AdminPage} section="colleges" />} />
         <Route path="uploads" element={<Page component={AdminPage} section="uploads" />} />
         <Route path="reports" element={<Page component={AdminPage} section="reports" />} />

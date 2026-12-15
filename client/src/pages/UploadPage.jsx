@@ -70,6 +70,21 @@ function resourceCategory(resource) {
     : { _id: resource.category, name: resource.category };
 }
 
+function resourceFormValues(resource) {
+  const college = resourceCollege(resource);
+  const category = resourceCategory(resource);
+  return {
+    title: resource.title || '',
+    description: resource.description || '',
+    college: college?._id || '',
+    department: resource.department || '',
+    subject: resource.subject || '',
+    category: category?._id || '',
+    company: typeof resource.company === 'object' ? resource.company?.name || '' : resource.company || '',
+    academicYear: String(resource.academicYear || '')
+  };
+}
+
 export default function UploadPage() {
   const { user } = useAuth();
   const { showToast } = useToast();
@@ -79,9 +94,13 @@ export default function UploadPage() {
   const fileInput = useRef(null);
   const formElement = useRef(null);
   const editRequestHandled = useRef('');
+  const autoFillAttempted = useRef(false);
+  const formTouched = useRef(false);
   const [values, setValues] = useState({
     ...blankForm,
     college: user?.college?._id || '',
+    department: user?.department || '',
+    academicYear: String(user?.academicYear || ''),
     company: companyPrefill
   });
   const [errors, setErrors] = useState({});
@@ -142,11 +161,38 @@ export default function UploadPage() {
   }, [loadResources, user?.college]);
 
   useEffect(() => {
-    if (!file || file.type !== 'application/pdf') {
+    if (resourcesLoading || autoFillAttempted.current || editResourceId) return;
+    autoFillAttempted.current = true;
+    const previousResource = resources[0];
+    if (!previousResource || formTouched.current) return;
+
+    const previousCollege = resourceCollege(previousResource);
+    const previousCategory = resourceCategory(previousResource);
+    if (previousCollege?._id) {
+      setColleges((current) => current.some(({ _id }) => _id === previousCollege._id)
+        ? current
+        : [...current, previousCollege]);
+    }
+    if (previousCategory?._id) {
+      setCategories((current) => current.some(({ _id }) => _id === previousCategory._id)
+        ? current
+        : [...current, previousCategory]);
+    }
+    const previousValues = resourceFormValues(previousResource);
+    setValues({
+      ...previousValues,
+      company: companyPrefill || previousValues.company
+    });
+  }, [companyPrefill, editResourceId, resources, resourcesLoading]);
+
+  useEffect(() => {
+    const isPdf = file && (file.type === 'application/pdf' || getFileExtension(file.name) === '.pdf');
+    if (!isPdf) {
       setPreviewUrl('');
       return undefined;
     }
-    const url = URL.createObjectURL(file);
+    const source = file.type === 'application/pdf' ? file : new Blob([file], { type: 'application/pdf' });
+    const url = URL.createObjectURL(source);
     setPreviewUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
@@ -157,6 +203,7 @@ export default function UploadPage() {
   }), [categories]);
 
   const setField = (event) => {
+    formTouched.current = true;
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
@@ -164,6 +211,7 @@ export default function UploadPage() {
 
   const chooseFile = (candidate) => {
     if (!candidate) return;
+    formTouched.current = true;
     const validationError = fileValidationError(candidate);
     if (validationError) {
       setFile(null);
@@ -178,7 +226,17 @@ export default function UploadPage() {
   };
 
   const resetForm = () => {
-    setValues({ ...blankForm, college: user?.college?._id || '', company: companyPrefill });
+    const previousValues = resources[0] ? resourceFormValues(resources[0]) : null;
+    setValues(previousValues
+      ? { ...previousValues, company: companyPrefill || previousValues.company }
+      : {
+        ...blankForm,
+        college: user?.college?._id || '',
+        department: user?.department || '',
+        academicYear: String(user?.academicYear || ''),
+        company: companyPrefill
+      });
+    formTouched.current = false;
     setErrors({});
     setFile(null);
     setFileError('');
@@ -189,6 +247,7 @@ export default function UploadPage() {
   };
 
   const beginEdit = useCallback((resource) => {
+    formTouched.current = true;
     const college = resourceCollege(resource);
     const category = resourceCategory(resource);
     if (college?._id && !colleges.some(({ _id }) => _id === college._id)) {
@@ -257,6 +316,7 @@ export default function UploadPage() {
         method: editing ? 'put' : 'post',
         url: editing ? `/resources/${editing._id}` : '/resources',
         data: formData,
+        timeout: 60000,
         headers: { 'Content-Type': 'multipart/form-data' },
         onUploadProgress: (event) => {
           if (event.total) setProgress(Math.round((event.loaded * 100) / event.total));
@@ -317,7 +377,11 @@ export default function UploadPage() {
     </label>
   );
 
-  const activeFileUrl = file ? previewUrl : editing?.fileType === 'application/pdf' ? editing.fileUrl : '';
+  const activeFileUrl = file
+    ? previewUrl
+    : editing?.fileType === 'application/pdf'
+      ? `${api.defaults.baseURL}/resources/${editing._id}/preview`
+      : '';
   const currentFileName = file?.name || editing?.fileUrl?.split('/').pop() || '';
 
   return (
@@ -347,7 +411,7 @@ export default function UploadPage() {
           <div className="upload-file-column">
             <div className="upload-state-label">
               <span>{editing ? 'Replace the resource file (optional)' : 'Add your resource file'}</span>
-              <span className="upload-format-note">Maximum 15 MB</span>
+              <span className="upload-format-note">Max 500 KB compressed</span>
             </div>
 
             {uploadState === 'success' ? (
@@ -395,7 +459,7 @@ export default function UploadPage() {
                   }}><X size={18} /></button>
                 </div>
                 {activeFileUrl ? (
-                  <iframe className="upload-pdf-preview" src={activeFileUrl} title={`PDF preview of ${file.name}`} sandbox="allow-same-origin" referrerPolicy="no-referrer" />
+                  <iframe className="upload-pdf-preview" src={activeFileUrl} title={`PDF preview of ${file.name}`} referrerPolicy="no-referrer" />
                 ) : (
                   <div className="upload-preview-placeholder">
                     <FileUp size={22} />
@@ -412,7 +476,7 @@ export default function UploadPage() {
                     <small>Current file · choose a new file to replace it</small>
                   </div>
                 </div>
-                {activeFileUrl ? <iframe className="upload-pdf-preview" src={activeFileUrl} title={`PDF preview of ${currentFileName}`} sandbox="allow-same-origin" referrerPolicy="no-referrer" /> : (
+                {activeFileUrl ? <iframe className="upload-pdf-preview" src={activeFileUrl} title={`PDF preview of ${currentFileName}`} referrerPolicy="no-referrer" /> : (
                   <div className="upload-preview-placeholder"><FileUp size={22} /><span>Current resource file</span></div>
                 )}
               </div>
@@ -424,7 +488,7 @@ export default function UploadPage() {
                   onChange={(event) => chooseFile(event.target.files[0])} />
                 <span className="upload-cloud-icon"><UploadCloud size={29} /></span>
                 <strong>Drag and drop your file here or <span>browse</span></strong>
-                <small>PDF, PPT/PPTX, DOC/DOCX, TXT · up to 15 MB</small>
+                <small>PDF, PPT/PPTX, DOC/DOCX, TXT · auto-compressed to max 500 KB</small>
                 {fileError && <span className="upload-field-error">{fileError}</span>}
               </label>
             )}

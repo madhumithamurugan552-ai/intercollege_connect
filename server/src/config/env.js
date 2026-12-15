@@ -12,6 +12,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   supabaseUrl: process.env.SUPABASE_URL?.replace(/\/+$/, ''),
   supabaseRestUrl: process.env.SUPABASE_REST_URL || `${process.env.SUPABASE_URL?.replace(/\/+$/, '')}/rest/v1`,
+  apiPublicUrl: process.env.API_PUBLIC_URL?.replace(/\/+$/, '') || '',
   supabaseSecretKey: process.env.SUPABASE_SECRET_KEY,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',

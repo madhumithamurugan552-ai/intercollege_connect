@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -22,8 +22,6 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import Reveal from '../components/Reveal';
 import api from '../services/api';
 import '../styles/landing.css';
-
-const NetworkScene = lazy(() => import('../components/NetworkScene'));
 
 const initialStats = {
   colleges: null,
@@ -174,12 +172,8 @@ export default function HomePage() {
         <Reveal className="network-shell" delay={0.08}>
           <span className="ambient-glow ambient-glow-one" aria-hidden="true" />
           <span className="ambient-glow ambient-glow-two" aria-hidden="true" />
-          <Suspense fallback={<div className="network-canvas network-canvas-loading" aria-hidden="true" />}>
-            <NetworkScene />
-          </Suspense>
-          <div className="network-hub" aria-hidden="true">
-            <Compass size={31} />
-            <span>HUB</span>
+          <div className="hero-logo-stage">
+            <img className="hero-logo-crest" src="/logo.webp" alt="InterCollege Connect crest" />
           </div>
           <div className="network-label network-label-campus">
             <span className="network-label-icon"><Landmark size={20} /></span>

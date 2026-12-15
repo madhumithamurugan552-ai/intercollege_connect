@@ -1,17 +1,18 @@
 import bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'node:crypto';
-import { deleteRows, eq, insertRows, selectRows, updateRows } from '../config/supabase.js';
+import { callRpc, deleteRows, eq, insertRows, selectRows, updateRows } from '../config/supabase.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { getMailTransport } from '../utils/mailer.js';
 import { signToken } from '../utils/token.js';
 import { env } from '../config/env.js';
 import { findOrCreateCollege } from '../utils/catalog.js';
+import { shouldSkipEmailVerification } from '../utils/emailVerification.js';
 
 const userSelect = [
   'id', 'name', 'email', 'role', 'university', 'department', 'degree',
   'academic_year', 'avatar', 'badge', 'theme', 'is_verified', 'status',
-  'created_at', 'college:colleges(id,name,university)'
+  'created_at', 'suspended_reason', 'college:colleges(id,name,university)'
 ].join(',');
 
 const safeUser = (user) => ({
@@ -42,9 +43,15 @@ export const register = asyncHandler(async (req, res) => {
   });
   if (existing) throw new AppError('An account with this email already exists', 409);
 
-  const mailTransport = getMailTransport();
+  const skipEmailVerification = shouldSkipEmailVerification({
+    nodeEnv: env.nodeEnv,
+    smtpHost: process.env.SMTP_HOST,
+    smtpUser: process.env.SMTP_USER,
+    smtpPassword: process.env.SMTP_PASSWORD
+  });
+  const mailTransport = skipEmailVerification ? null : getMailTransport();
   const collegeId = await findOrCreateCollege(college, university);
-  const verificationToken = createToken();
+  const verificationToken = mailTransport ? createToken() : null;
   const passwordHash = await bcrypt.hash(password, 12);
   const [user] = await insertRows('users', {
     name: fullName,
@@ -55,26 +62,35 @@ export const register = asyncHandler(async (req, res) => {
     department,
     degree,
     academicYear,
-    verificationToken: hashToken(verificationToken),
-    verificationTokenExpires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+    termsAcceptedAt: new Date().toISOString(),
+    isVerified: !mailTransport,
+    verificationToken: verificationToken ? hashToken(verificationToken) : null,
+    verificationTokenExpires: verificationToken
+      ? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+      : null
   });
 
-  try {
-    await mailTransport.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: user.email,
-      subject: 'Verify your InterCollege Connect account',
-      text: `Welcome to InterCollege Connect. Verify your email within 24 hours: ${env.clientUrl}/verify-email/${verificationToken}`,
-      html: `<p>Welcome to InterCollege Connect.</p><p><a href="${env.clientUrl}/verify-email/${verificationToken}">Verify your email address</a>. This link expires in 24 hours.</p>`
-    });
-  } catch (error) {
-    await deleteRows('users', { id: eq(user.id) });
-    throw error;
+  if (mailTransport) {
+    try {
+      await mailTransport.sendMail({
+        from: process.env.SMTP_FROM || process.env.SMTP_USER,
+        to: user.email,
+        subject: 'Verify your InterCollege Connect account',
+        text: `Welcome to InterCollege Connect. Verify your email within 24 hours: ${env.clientUrl}/verify-email/${verificationToken}`,
+        html: `<p>Welcome to InterCollege Connect.</p><p><a href="${env.clientUrl}/verify-email/${verificationToken}">Verify your email address</a>. This link expires in 24 hours.</p>`
+      });
+    } catch (error) {
+      await deleteRows('users', { id: eq(user.id) });
+      throw error;
+    }
   }
 
   res.status(201).json({
     success: true,
-    message: 'Account created. Check your email for a verification link.'
+    requiresEmailVerification: Boolean(mailTransport),
+    message: mailTransport
+      ? 'Account created. Check your email for a verification link.'
+      : 'Account created. You can now sign in.'
   });
 });
 
@@ -87,9 +103,17 @@ export const login = asyncHandler(async (req, res) => {
   if (!user || !(await bcrypt.compare(req.body.password, user.passwordHash))) {
     throw new AppError('Email or password is incorrect', 401);
   }
-  if (user.status !== 'active') throw new AppError('This account has been suspended', 403);
+  if (user.status !== 'active') {
+    throw new AppError(
+      user.suspendedReason
+        ? `This account has been suspended. Reason: ${user.suspendedReason}`
+        : 'This account has been suspended.',
+      403
+    );
+  }
   if (!user.isVerified) throw new AppError('Please verify your email before signing in', 403);
 
+  await callRpc('record_user_login', { targetUserId: user.id });
   res.json({ success: true, user: safeUser(user), token: signToken(user.id) });
 });
 

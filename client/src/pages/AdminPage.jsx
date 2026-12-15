@@ -18,6 +18,8 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Modal from '../components/Modal';
 import Pagination from '../components/Pagination';
+import AdminAuditLogSection from '../components/AdminAuditLogSection';
+import AdminStudentsSection from '../components/AdminStudentsSection';
 import { useToast } from '../contexts/ToastContext';
 import api from '../services/api';
 import { formatCount, numericValue } from '../utils/realData';
@@ -29,7 +31,8 @@ const sectionTitles = {
   uploads: 'Uploads monitor',
   reports: 'Reports moderation queue',
   categories: 'Categories manager',
-  statistics: 'Download statistics'
+  statistics: 'Download statistics',
+  'audit-logs': 'Audit log'
 };
 
 const defaultStatuses = {
@@ -222,11 +225,16 @@ export default function AdminPage({ section }) {
   const reload = useCallback(() => setRefreshKey((key) => key + 1), []);
 
   useEffect(() => {
+    if (section === 'students' || section === 'audit-logs') {
+      setData(null);
+      setLoading(false);
+      setError('');
+      return undefined;
+    }
     const endpoints = {
       overview: '/admin/overview',
       statistics: '/admin/statistics',
       activity: '/admin/activity',
-      students: '/admin/students',
       colleges: '/admin/colleges',
       uploads: '/admin/uploads',
       reports: '/admin/reports',
@@ -314,26 +322,8 @@ export default function AdminPage({ section }) {
 
       {section === 'overview' && data && <Overview data={data} onNavigate={navigate} />}
       {section === 'statistics' && data && <Statistics data={data} />}
-      {section === 'students' && data && (
-        <StudentsSection
-          data={data}
-          status={status}
-          onStatusChange={changeStatus}
-          onPageChange={setRecordPage}
-          onSuspend={(student, next) => confirm(
-            next === 'suspended' ? 'Suspend student account?' : 'Activate student account?',
-            `${student.name} will ${next === 'suspended' ? 'lose access to' : 'regain access to'} InterCollege Connect.`,
-            () => api.patch(`/admin/students/${student.id}/status`, { status: next }),
-            next === 'suspended' ? 'Student suspended.' : 'Student activated.'
-          )}
-          onRemove={(student) => confirm(
-            'Remove student account?',
-            `This permanently deletes ${student.name}'s account and associated uploads. This action cannot be undone.`,
-            () => api.delete(`/admin/students/${student.id}`),
-            'Student account and associated data removed.'
-          )}
-        />
-      )}
+      {section === 'students' && <AdminStudentsSection search={search} refreshKey={refreshKey} />}
+      {section === 'audit-logs' && <AdminAuditLogSection refreshKey={refreshKey} />}
       {section === 'colleges' && data && (
         <CollegesSection
           data={data}
@@ -342,6 +332,7 @@ export default function AdminPage({ section }) {
           onPageChange={setRecordPage}
           onCreate={() => openEditor('college')}
           onEdit={(college) => openEditor('college', college)}
+          onShowStudents={(college) => navigate(`/admin/students?college=${college.id}`)}
           onToggle={(college, active) => confirm(
             active ? 'Reactivate college?' : 'Deactivate college?',
             active
@@ -573,49 +564,7 @@ function FilterBar({ status, statuses, onStatusChange, label = 'Filter status' }
   );
 }
 
-function StudentsSection({ data, status, onStatusChange, onPageChange, onSuspend, onRemove }) {
-  const students = data.students || [];
-  return (
-    <div className="admin-section-content">
-      <SectionHeader title="Students directory" description="Search student profiles, manage access, or remove accounts and associated data." />
-      <div className="admin-card admin-table-card">
-        <div className="admin-table-toolbar">
-          <span>{formatNumber(data.pagination?.total)} students</span>
-          <FilterBar status={status} onStatusChange={onStatusChange} statuses={[
-            { value: 'all', label: 'All statuses' },
-            { value: 'active', label: 'Active' },
-            { value: 'suspended', label: 'Suspended' }
-          ]} />
-        </div>
-        <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead><tr><th>Student</th><th>College</th><th>Email</th><th>Joined</th><th>Uploads / downloads</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody>
-              {students.length ? students.map((student) => (
-                <tr key={student.id}>
-                  <td><strong>{student.name}</strong><small className="admin-cell-subtitle">{student.department || 'Department not listed'}</small></td>
-                  <td>{student.college?.name || '—'}</td>
-                  <td className="admin-mono">{student.email}</td>
-                  <td>{formatDate(student.createdAt)}</td>
-                  <td>{formatNumber(student.uploads)} · {formatNumber(student.downloads)}</td>
-                  <td><StatusBadge tone={student.status === 'active' ? 'success' : 'warning'}>{student.status}</StatusBadge></td>
-                  <td className="admin-actions-cell">
-                    <button className={`admin-action-button ${student.status === 'active' ? 'admin-action-warning' : 'admin-action-success'}`} onClick={() => onSuspend(student, student.status === 'active' ? 'suspended' : 'active')}>
-                      {student.status === 'active' ? 'Suspend' : 'Activate'}
-                    </button>
-                    <button className="admin-action-button admin-action-danger" onClick={() => onRemove(student)} aria-label={`Remove ${student.name}`}><Trash2 size={14} /> Remove</button>
-                  </td>
-                </tr>
-              )) : <EmptyTable columns={7} message="No students match this search." />}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CollegesSection({ data, status, onStatusChange, onPageChange, onCreate, onEdit, onToggle }) {
+function CollegesSection({ data, status, onStatusChange, onPageChange, onCreate, onEdit, onToggle, onShowStudents }) {
   const colleges = data.colleges || [];
   return (
     <div className="admin-section-content">
@@ -640,7 +589,7 @@ function CollegesSection({ data, status, onStatusChange, onPageChange, onCreate,
               {colleges.length ? colleges.map((college) => (
                 <tr key={college.id}>
                   <td><strong>{college.name}</strong></td><td>{college.university || '—'}</td><td>{college.location || '—'}</td>
-                  <td>{formatNumber(college.studentCount)}</td><td>{formatNumber(college.resourceCount)}</td>
+                  <td><button type="button" className="admin-text-button" onClick={() => onShowStudents(college)}>{formatNumber(college.studentCount)} students</button></td><td>{formatNumber(college.resourceCount)}</td>
                   <td><StatusBadge tone={college.isActive ? 'success' : 'neutral'}>{college.isActive ? 'Active' : 'Inactive'}</StatusBadge></td>
                   <td className="admin-actions-cell">
                     <button className="admin-action-button" onClick={() => onEdit(college)}>Edit</button>

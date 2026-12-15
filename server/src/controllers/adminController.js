@@ -12,7 +12,7 @@ import { getMailTransport } from '../utils/mailer.js';
 import { logError } from '../utils/logger.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
-import { deleteCloudinaryAsset } from '../utils/cloudinaryAsset.js';
+import { deleteStoredResource } from '../utils/supabaseStorage.js';
 import { resourceSelect } from '../utils/supabaseQueries.js';
 import { updateContributorBadge } from '../utils/contributorBadge.js';
 
@@ -147,83 +147,6 @@ export const getAdminStatistics = asyncHandler(async (_req, res) => {
 
 export const listAdminActivity = asyncHandler(async (_req, res) => {
   res.json({ success: true, activity: await getRecentActivity(50) });
-});
-
-export const listAdminStudents = asyncHandler(async (req, res) => {
-  const { page, limit } = pageParams(req.query);
-  const filters = { role: eq('student') };
-  if (req.query.status && req.query.status !== 'all') filters.status = eq(req.query.status);
-  const search = String(req.query.q || '').trim().slice(0, 100);
-  const result = await selectRows('users', {
-    select: 'id,name,email,status,is_verified,department,degree,academic_year,created_at,college:colleges(id,name,university)',
-    filters,
-    or: search
-      ? ['name', 'email', 'department'].map((field) => `${field}.${safeLike(search)}`).join(',')
-      : undefined,
-    order: 'created_at.desc',
-    limit,
-    offset: (page - 1) * limit,
-    count: true
-  });
-  const contributors = await callRpc('get_admin_student_stats');
-  const byStudent = new Map(contributors.map((row) => [String(row.userId), row]));
-  res.json({
-    success: true,
-    students: result.rows.map((student) => {
-      const metrics = byStudent.get(String(student.id));
-      return {
-        ...student,
-        uploads: Number(metrics?.uploads || 0),
-        downloads: Number(metrics?.downloads || 0)
-      };
-    }),
-    pagination: pagination(page, limit, result.count)
-  });
-});
-
-export const setStudentStatus = asyncHandler(async (req, res) => {
-  const [student] = await selectRows('users', {
-    select: 'id,status',
-    filters: { id: eq(req.params.id), role: eq('student') },
-    limit: 1
-  });
-  if (!student) throw new AppError('Student not found.', 404);
-  const [updated] = await updateRows('users', { id: eq(student.id) }, { status: req.body.status });
-  res.json({ success: true, student: updated });
-});
-
-async function getUserAssets(userId) {
-  const assets = [];
-  let offset = 0;
-  while (true) {
-    const batch = await selectRows('resources', {
-      select: 'public_id',
-      filters: { uploader_id: eq(userId) },
-      order: 'created_at.asc',
-      limit: 500,
-      offset
-    });
-    assets.push(...batch.map(({ publicId }) => publicId));
-    if (batch.length < 500) break;
-    offset += batch.length;
-  }
-  return assets;
-}
-
-export const removeStudent = asyncHandler(async (req, res) => {
-  const [student] = await selectRows('users', {
-    select: 'id,avatar_public_id',
-    filters: { id: eq(req.params.id), role: eq('student') },
-    limit: 1
-  });
-  if (!student) throw new AppError('Student not found.', 404);
-
-  await updateRows('users', { id: eq(student.id) }, { status: 'suspended' });
-  const assetIds = await getUserAssets(student.id);
-  for (const publicId of assetIds) await deleteCloudinaryAsset(publicId, 'raw');
-  if (student.avatarPublicId) await deleteCloudinaryAsset(student.avatarPublicId, 'image');
-  await deleteRows('users', { id: eq(student.id) });
-  res.json({ success: true, message: 'Student account and associated data removed.' });
 });
 
 export const listAdminColleges = asyncHandler(async (req, res) => {
@@ -370,16 +293,18 @@ export const listAdminUploads = asyncHandler(async (req, res) => {
 });
 
 async function removeResourceFromCatalog(resource) {
+  if (!await deleteStoredResource(resource)) {
+    throw new AppError('This older file must be migrated from its previous storage provider before it can be removed here.', 409);
+  }
   if (resource.status !== 'removed') {
     await updateRows('resources', { id: eq(resource.id) }, { status: 'removed' });
   }
-  await deleteCloudinaryAsset(resource.publicId, 'raw');
   await updateContributorBadge(resource.uploaderId);
 }
 
 export const removeAdminUpload = asyncHandler(async (req, res) => {
   const [resource] = await selectRows('resources', {
-    select: 'id,public_id,uploader_id,status',
+    select: 'id,public_id,file_url,uploader_id,status',
     filters: { id: eq(req.params.id) },
     limit: 1
   });

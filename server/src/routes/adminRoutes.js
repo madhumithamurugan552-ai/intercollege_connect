@@ -12,15 +12,13 @@ import {
   listAdminCategories,
   listAdminColleges,
   listAdminReports,
-  listAdminStudents,
   listAdminUploads,
   removeAdminUpload,
   removeReportedResource,
-  removeStudent,
-  setStudentStatus,
   updateAdminCategory,
   updateAdminCollege
 } from '../controllers/adminController.js';
+import { listAdminAuditLogs } from '../controllers/studentAdminController.js';
 import { authenticate } from '../middleware/auth.js';
 import { authorize } from '../middleware/authorize.js';
 import { validate } from '../middleware/validate.js';
@@ -38,14 +36,14 @@ router.use(authenticate, authorize('admin'));
 router.get('/overview', getAdminOverview);
 router.get('/statistics', getAdminStatistics);
 router.get('/activity', listAdminActivity);
-
-router.get('/students', [
+router.get('/audit-logs', [
   ...paginationValidation,
-  searchValidation,
-  query('status').optional().isIn(['all', 'active', 'suspended'])
-], validate, listAdminStudents);
-router.patch('/students/:id/status', idParam, body('status').isIn(['active', 'suspended']), validate, setStudentStatus);
-router.delete('/students/:id', idParam, validate, removeStudent);
+  query('action').optional().trim().isLength({ max: 80 }),
+  query('adminId').optional().isUUID(),
+  query('targetUserId').optional().isUUID(),
+  query('from').optional().isISO8601(),
+  query('to').optional().isISO8601()
+], validate, listAdminAuditLogs);
 
 router.get('/colleges', [
   ...paginationValidation,

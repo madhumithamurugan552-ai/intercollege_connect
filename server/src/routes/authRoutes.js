@@ -27,7 +27,9 @@ router.post('/register', authLimiter, [
   body('university').trim().notEmpty().withMessage('University is required').isLength({ max: 150 }),
   body('department').trim().notEmpty().withMessage('Department is required').isLength({ max: 100 }),
   body('degree').trim().notEmpty().withMessage('Degree is required').isLength({ max: 100 }),
-  body('academicYear').isInt({ min: 1, max: 10 }).withMessage('Select a valid academic year')
+  body('academicYear').isInt({ min: 1, max: 10 }).withMessage('Select a valid academic year'),
+  body('termsAccepted').isBoolean().toBoolean().custom((accepted) => accepted === true)
+    .withMessage('You must accept the Terms and Privacy Policy.')
 ], validate, register);
 
 router.post('/login', authLimiter, [

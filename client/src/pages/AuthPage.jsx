@@ -59,6 +59,7 @@ export default function AuthPage({ mode }) {
   const [errors, setErrors] = useState({});
   const [values, setValues] = useState({ fullName: '', email: '', password: '', college: '', university: '', department: '', degree: '', academicYear: '' });
   const [registered, setRegistered] = useState(false);
+  const [requiresEmailVerification, setRequiresEmailVerification] = useState(false);
   const [colleges, setColleges] = useState([]);
   const [collegeLoadError, setCollegeLoadError] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -95,8 +96,10 @@ export default function AuthPage({ mode }) {
       if (isSignup) {
         const { data } = await api.post('/auth/register', {
           ...values,
-          academicYear: Number(values.academicYear)
+          academicYear: Number(values.academicYear),
+          termsAccepted
         });
+        setRequiresEmailVerification(Boolean(data.requiresEmailVerification));
         setRegistered(true);
         showToast(data.message || 'Check your email to verify your account.');
       } else {
@@ -143,8 +146,10 @@ export default function AuthPage({ mode }) {
       {registered ? (
         <section className="auth-success-panel" role="status">
           <span className="auth-success-icon">✓</span>
-          <h2>Check your inbox</h2>
-          <p>Your account is ready. Follow the verification link we sent to <strong>{values.email}</strong>, then come back to sign in.</p>
+          <h2>{requiresEmailVerification ? 'Check your inbox' : 'Account created'}</h2>
+          <p>{requiresEmailVerification
+            ? <>Your account is ready. Follow the verification link we sent to <strong>{values.email}</strong>, then come back to sign in.</>
+            : 'Your account is ready. You can now sign in.'}</p>
           <button type="button" className="auth-primary-button" onClick={() => navigate('/login')}>Go to Login</button>
         </section>
       ) : (
@@ -194,7 +199,6 @@ export default function AuthPage({ mode }) {
               {busy && <LoaderCircle size={17} className="auth-spinner" />}
               {busy ? 'Please wait…' : isSignup ? 'Create Account' : 'Login'}
             </button>
-            {isSignup && <p className="auth-check-email-note">Check your email to verify your account.</p>}
             {!isSignup && <p className="auth-switch-prompt">New to the community? <button type="button" onClick={() => navigate('/register')}>Create an account</button></p>}
           </form>
         </>

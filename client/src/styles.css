@@ -53,7 +53,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--page) 78%, transparent); backdrop-filter: blur(18px); }
 .navbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -.5px; white-space: nowrap; }
-.brand-mark { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid rgba(154, 114, 255, .32); border-radius: 12px; color: var(--violet); background: linear-gradient(145deg, rgba(154, 114, 255, .2), rgba(69, 216, 239, .08)); }
+.brand-mark { width: 36px; height: 36px; display: inline-grid; place-items: center; overflow: hidden; border: 1px solid rgba(168, 66, 64, .22); border-radius: 12px; background: #fcf9f4; }
+.brand-logo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .brand-accent { color: var(--cyan); }
 .nav-links, .nav-actions { display: flex; align-items: center; gap: 27px; }
 .nav-links a, .nav-login, .nav-user { color: var(--text-soft); font-size: 13px; font-weight: 550; transition: color .18s; }

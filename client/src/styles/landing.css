@@ -37,12 +37,12 @@
   letter-spacing: -.5px;
 }
 .landing-app .brand-mark {
-  width: 42px;
-  height: 42px;
-  color: #fff;
-  border: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 66, 64, .18);
   border-radius: 12px;
-  background: #a84240;
+  background: #fcf9f4;
 }
 .landing-app .brand-accent { color: #a84240; }
 .landing-app .nav-links { gap: 34px; }
@@ -186,25 +186,27 @@
   place-items: center;
   border: 1px solid #e4e1e8;
   border-radius: 24px;
-  background: #fff;
+  background: radial-gradient(circle at center, #fcf9f4 0%, #fff 74%);
   isolation: isolate;
 }
-.network-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  touch-action: pan-y;
+.hero-logo-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 58px 24px;
+  pointer-events: none;
 }
-.network-webgl { width: 100%; height: 100%; display: block; }
-.network-fallback-label {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 70%;
-  color: #a84240;
-  font: 600 13px "Instrument Sans", sans-serif;
-  text-align: center;
-  transform: translate(-50%, -50%);
+.hero-logo-crest {
+  width: min(260px, 56%);
+  aspect-ratio: 1;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 12px 24px rgba(102, 34, 34, .12));
 }
 .ambient-glow {
   position: absolute;
@@ -218,27 +220,6 @@
 }
 .ambient-glow-one { top: 8%; left: 23%; background: rgba(200, 124, 121, .16); }
 .ambient-glow-two { right: 12%; bottom: 4%; background: rgba(255, 232, 229, .9); animation-delay: -4s; }
-.network-hub {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  left: 50%;
-  width: 92px;
-  height: 92px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  color: #a84240;
-  border: 2px solid #a84240;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 6px 26px rgba(168, 66, 64, .12);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-.network-hub span { font: 500 10px "Spline Sans Mono", monospace; letter-spacing: .12em; }
 .network-label {
   position: absolute;
   z-index: 4;
@@ -429,8 +410,8 @@
   .network-label-icon svg { width: 16px; height: 16px; }
   .network-label strong { font-size: 10px; }
   .network-label small { font-size: 9px; }
-  .network-hub { width: 74px; height: 74px; border-radius: 16px; }
-  .network-hub svg { width: 25px; height: 25px; }
+  .hero-logo-stage { padding: 54px 16px; }
+  .hero-logo-crest { width: min(195px, 56%); }
   .landing-stats { padding-block: 8px 12px; }
   .landing-stats-strip { gap: 15px 10px; padding: 15px 12px; }
   .landing-stat { gap: 9px; }

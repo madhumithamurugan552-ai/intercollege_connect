@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Heart } from 'lucide-react';
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -23,7 +22,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="page-shell footer-inner">
         <Link className="brand" to="/">
-          <span className="brand-mark"><Heart size={17} /></span>
+          <span className="brand-mark"><img className="brand-logo" src="/logo.webp" alt="" /></span>
           <span>intercollege<span className="brand-accent">.</span></span>
         </Link>
         <p>Built for students, shared across campuses.</p>

@@ -5,7 +5,7 @@ import { resourceFileExtensions } from '../utils/resourceFiles';
 import { optimizedImageUrl } from '../utils/imageUrl';
 import { formatCount, formatRating } from '../utils/realData';
 
-export default function ResourceCard({ resource, onToggle, onDownload, downloading = false }) {
+export default function ResourceCard({ resource, onToggle, onDownload, downloading = false, showContributorAvatar = true }) {
   const contributorId = resource.uploader?._id || resource.uploader?.id;
   const contributorName = resource.uploader?.name?.trim() || '';
   const contributorAvatar = resource.uploader?.avatar;
@@ -29,7 +29,7 @@ export default function ResourceCard({ resource, onToggle, onDownload, downloadi
         {context && <p className="explore-resource-context">{context}</p>}
         {(hasContributor || resource.createdAt) && (
           <div className="explore-contributor">
-            {hasContributor && (
+            {showContributorAvatar && hasContributor && (
               <>
                 {contributorId ? (
                   <Link className="explore-contributor-avatar" to={`/users/${contributorId}`} aria-label={contributorName ? `View ${contributorName} profile` : 'View contributor profile'}>
@@ -44,11 +44,11 @@ export default function ResourceCard({ resource, onToggle, onDownload, downloadi
                       : contributorName ? contributorName.slice(0, 1).toUpperCase() : <UserRound size={16} />}
                   </span>
                 )}
-                {contributorName && (contributorId
-                  ? <Link className="explore-contributor-name" to={`/users/${contributorId}`}>{contributorName}</Link>
-                  : <span className="explore-contributor-name">{contributorName}</span>)}
               </>
             )}
+            {contributorName && (contributorId
+              ? <Link className="explore-contributor-name" to={`/users/${contributorId}`}>{contributorName}</Link>
+              : <span className="explore-contributor-name">{contributorName}</span>)}
             {resource.createdAt && <time dateTime={resource.createdAt}>
               {new Date(resource.createdAt).toLocaleDateString(undefined, { month: 'short', day: '2-digit' })}
             </time>}

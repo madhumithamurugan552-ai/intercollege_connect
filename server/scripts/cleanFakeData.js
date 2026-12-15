@@ -1,5 +1,4 @@
 import { env } from '../src/config/env.js';
-import cloudinary from '../src/config/cloudinary.js';
 import {
   checkSupabaseConnection,
   countRows,
@@ -7,6 +6,12 @@ import {
   inList,
   selectRows
 } from '../src/config/supabase.js';
+import {
+  deleteStoredAvatar,
+  deleteStoredResource,
+  isSupabaseResource,
+  storageObjectExists
+} from '../src/utils/supabaseStorage.js';
 
 const pageSize = 1000;
 const countTables = [
@@ -47,37 +52,10 @@ async function fetchAll(table, select) {
   }
 }
 
-async function cloudinaryFileExists(publicId) {
-  if (!publicId) return false;
-  try {
-    const asset = await cloudinary.api.resource(publicId, { resource_type: 'raw' });
-    return Boolean(asset.public_id);
-  } catch (error) {
-    const status = error?.http_code || error?.error?.http_code;
-    if (status === 404) return false;
-    throw new Error(`Could not verify Cloudinary assets (HTTP ${status || 'unknown'}).`);
-  }
-}
-
-async function deleteCloudinaryFile(publicId, resourceType) {
-  if (!publicId) return;
-  try {
-    const result = await cloudinary.uploader.destroy(publicId, {
-      resource_type: resourceType,
-      invalidate: true
-    });
-    if (!['ok', 'not found'].includes(result.result)) {
-      throw new Error('Cloudinary did not confirm asset deletion.');
-    }
-  } catch {
-    throw new Error(`Could not delete a Cloudinary ${resourceType} asset.`);
-  }
-}
-
 async function loadCandidates() {
   const [users, resources] = await Promise.all([
-    fetchAll('users', 'id,name,email,role,avatar_public_id'),
-    fetchAll('resources', 'id,title,uploader_id,public_id,status')
+    fetchAll('users', 'id,name,email,role,avatar,avatar_public_id'),
+    fetchAll('resources', 'id,title,uploader_id,public_id,file_url,status')
   ]);
   const fakeUsers = users.filter((user) => user.role !== 'admin'
     && (suspiciousEmail.test(user.email || '') || suspiciousText.test(user.name || '')));
@@ -89,7 +67,9 @@ async function loadCandidates() {
       const titleLooksFake = suspiciousText.test(resource.title || '');
       const belongsToFakeUser = fakeUserIds.has(String(resource.uploaderId));
       const needsAssetCheck = resource.status === 'active' && !titleLooksFake && !belongsToFakeUser;
-      const fileMissing = needsAssetCheck && !await cloudinaryFileExists(resource.publicId);
+      const fileMissing = needsAssetCheck && isSupabaseResource(resource)
+        ? !await storageObjectExists('resources', resource.publicId)
+        : false;
       return { resource, isFake: titleLooksFake || belongsToFakeUser || fileMissing };
     })));
   }
@@ -184,25 +164,27 @@ async function run() {
   const cleanupFailures = [];
   for (const resource of candidates.fakeResources) {
     try {
-      await deleteCloudinaryFile(resource.publicId, 'raw');
+      const removed = await deleteStoredResource(resource);
+      if (!removed) cleanupFailures.push(`Legacy resource asset needs manual cleanup: ${resource.publicId || 'no public ID'}`);
     } catch {
-      cleanupFailures.push(`Resource asset: ${resource.publicId || 'no public ID'}`);
+      cleanupFailures.push(`Supabase resource asset: ${resource.publicId || 'no public ID'}`);
     }
   }
   for (const user of candidates.fakeUsers) {
     try {
-      await deleteCloudinaryFile(user.avatarPublicId, 'image');
+      const removed = await deleteStoredAvatar(user.avatar, user.avatarPublicId);
+      if (!removed && user.avatarPublicId) cleanupFailures.push(`Legacy avatar asset needs manual cleanup: ${user.avatarPublicId}`);
     } catch {
-      cleanupFailures.push(`User avatar asset: ${user.avatarPublicId || 'no public ID'}`);
+      cleanupFailures.push(`Supabase avatar asset: ${user.avatarPublicId || 'no public ID'}`);
     }
   }
 
   const after = await getCounts();
   printCounts('Counts after cleanup:', after);
   if (cleanupFailures.length) {
-    console.error(`Cloudinary cleanup failures: ${cleanupFailures.length}`);
+    console.error(`Storage cleanup issues: ${cleanupFailures.length}`);
     console.error(cleanupFailures.join('\n'));
-    throw new Error('Some Cloudinary assets could not be deleted; clean them manually using the listed Cloudinary IDs.');
+    throw new Error('Some storage assets were not deleted; review the listed object paths.');
   }
 }
 

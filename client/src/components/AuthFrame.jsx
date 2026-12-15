@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap, Landmark } from 'lucide-react';
+import { GraduationCap, Landmark } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function AuthFrame({ children }) {
@@ -6,7 +6,7 @@ export default function AuthFrame({ children }) {
     <main className="auth-page auth-design page-shell">
       <aside className="auth-brand-panel">
         <Link className="auth-brand" to="/" aria-label="InterCollege Connect home">
-          <span className="auth-brand-mark"><BookOpen size={20} /></span>
+          <span className="auth-brand-mark"><img className="brand-logo" src="/logo.webp" alt="" /></span>
           <span>InterCollege Connect</span>
         </Link>
         <div className="auth-brand-copy">

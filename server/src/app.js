@@ -14,6 +14,7 @@ import dashboardRoutes from './routes/dashboardRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
+import studentAdminRoutes from './routes/studentAdminRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 
 const app = express();
@@ -27,6 +28,7 @@ app.use(morgan(':method :status :response-time ms'));
 app.use('/api', apiLimiter);
 
 app.get('/', (_req, res) => res.json({ name: 'InterCollege Connect API', health: '/api/health' }));
+app.use('/api/admin/users', studentAdminRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Building2, LogOut, MapPin, Menu, Moon, ShieldCheck, Sun, UserRound, X } from 'lucide-react';
+import { Building2, LogOut, MapPin, Menu, Moon, ShieldCheck, Sun, UserRound, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useToast } from '../contexts/ToastContext';
@@ -42,7 +42,7 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="navbar page-shell" aria-label="Main navigation">
         <Link className="brand" to="/" aria-label="InterCollege Connect home">
-          <span className="brand-mark"><BookOpen size={19} /></span>
+          <span className="brand-mark"><img className="brand-logo" src="/logo.webp" alt="" /></span>
           <span>InterCollege Connect</span>
         </Link>
         <div className={`nav-links${menuOpen ? ' nav-links-open' : ''}`} onClick={() => setMenuOpen(false)}>

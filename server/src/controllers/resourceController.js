@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
+import { createGunzip } from 'node:zlib';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import cloudinary from '../config/cloudinary.js';
+import { env } from '../config/env.js';
 import {
   callRpc,
   countRows,
@@ -20,7 +21,13 @@ import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { getSafeUploadName, validateResourceFile } from '../utils/resourceFile.js';
 import { updateContributorBadge } from '../utils/contributorBadge.js';
-import { deleteCloudinaryAsset } from '../utils/cloudinaryAsset.js';
+import {
+  deleteStoredResource,
+  downloadStorageObject,
+  isSupabaseResource,
+  uploadStorageObject
+} from '../utils/supabaseStorage.js';
+import { compressResource, MAX_COMPRESSED_RESOURCE_SIZE } from '../utils/resourceCompression.js';
 import { logError } from '../utils/logger.js';
 
 const previewableTypes = new Set(['application/pdf', 'text/plain']);
@@ -56,9 +63,11 @@ async function getPopulatedResource(id) {
 async function streamResourceFile(resource, res, disposition, beforeStream) {
   let response;
   try {
-    response = await fetch(resource.fileUrl, { signal: AbortSignal.timeout(60000) });
+    response = isSupabaseResource(resource)
+      ? await downloadStorageObject('resources', resource.publicId)
+      : await fetch(resource.fileUrl, { signal: AbortSignal.timeout(60000) });
   } catch (error) {
-    logError('Cloudinary resource retrieval failed', error);
+    if (!(error instanceof AppError)) logError('Resource file retrieval failed', error);
     throw new AppError('The stored resource file is currently unavailable.', 502);
   }
   if (!response.ok || !response.body) {
@@ -87,7 +96,12 @@ async function streamResourceFile(resource, res, disposition, beforeStream) {
   res.setHeader('Content-Length', resource.fileSize);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 'private, no-store');
-  await pipeline(Readable.fromWeb(response.body), res);
+  const source = Readable.fromWeb(response.body);
+  if (isSupabaseResource(resource) && resource.publicId.endsWith('.gz')) {
+    await pipeline(source, createGunzip(), res);
+    return;
+  }
+  await pipeline(source, res);
 }
 
 async function validateReferences({ college, category }) {
@@ -99,31 +113,25 @@ async function validateReferences({ college, category }) {
   if (!categoryRecord[0]) throw new AppError('Select an active resource category.', 400);
 }
 
-async function uploadToCloudinary(file) {
+async function uploadResourceFile(file, resourceId) {
   validateResourceFile(file);
   const { safeName } = getSafeUploadName(file.originalname, file.mimetype);
-  const publicId = `${randomUUID()}_${safeName}`;
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream({
-      resource_type: 'raw',
-      folder: 'intercollege/resources',
-      public_id: publicId,
-      unique_filename: false,
-      overwrite: false
-    }, (error, result) => {
-      if (error) {
-        logError('Cloudinary resource upload failed', error);
-        reject(new AppError('The file could not be uploaded to storage. Please try again.', 502));
-        return;
-      }
-      if (!result?.secure_url || !result?.public_id) {
-        reject(new AppError('Cloudinary did not return a valid stored file.', 502));
-        return;
-      }
-      resolve(result);
-    });
-    stream.end(file.buffer);
-  });
+  const optimized = await compressResource(file.buffer);
+  if (optimized.buffer.length > MAX_COMPRESSED_RESOURCE_SIZE) {
+    throw new AppError('Document exceeds the 500 KB limit even after automatic gzip compression. Choose a smaller file.', 400);
+  }
+  const objectPath = `${randomUUID()}_${safeName}${optimized.compressed ? '.gz' : ''}`;
+  const stored = await uploadStorageObject(
+    'resources',
+    objectPath,
+    optimized.buffer,
+    optimized.compressed ? 'application/gzip' : file.mimetype
+  );
+  return {
+    ...stored,
+    fileUrl: `${env.apiPublicUrl}/api/resources/${resourceId}/file`,
+    fileSize: file.buffer.length
+  };
 }
 
 async function getFilterIds(table, value, nameColumn = 'name') {
@@ -321,6 +329,11 @@ export const previewResource = asyncHandler(async (req, res) => {
   await streamResourceFile(resource, res, 'inline');
 });
 
+export const getResourceFile = asyncHandler(async (req, res) => {
+  const resource = await findActiveResource(req.params.id);
+  await streamResourceFile(resource, res, 'attachment');
+});
+
 export const downloadResource = asyncHandler(async (req, res) => {
   const resource = await findActiveResource(req.params.id);
   await streamResourceFile(resource, res, 'attachment', async () => {
@@ -444,11 +457,13 @@ export const listMyResources = asyncHandler(async (req, res) => {
 
 export const createResource = asyncHandler(async (req, res) => {
   await validateReferences(req.body);
-  const uploaded = await uploadToCloudinary(req.file);
+  const resourceId = randomUUID();
+  const uploaded = await uploadResourceFile(req.file, resourceId);
   let resource;
   try {
     const companyId = req.body.company?.trim() ? await findOrCreateCompany(req.body.company) : null;
     [resource] = await insertRows('resources', {
+      id: resourceId,
       title: req.body.title,
       description: req.body.description,
       collegeId: req.body.college,
@@ -457,17 +472,17 @@ export const createResource = asyncHandler(async (req, res) => {
       categoryId: req.body.category,
       companyId,
       academicYear: Number(req.body.academicYear),
-      fileUrl: uploaded.secure_url,
-      publicId: uploaded.public_id,
+      fileUrl: uploaded.fileUrl,
+      publicId: uploaded.path,
       fileType: req.file.mimetype,
-      fileSize: req.file.size,
+      fileSize: uploaded.fileSize,
       uploaderId: req.user.id
     }, { select: 'id' });
   } catch (error) {
     try {
-      await deleteCloudinaryAsset(uploaded.public_id, 'raw');
+      await deleteStoredResource({ id: resourceId, fileUrl: uploaded.fileUrl, publicId: uploaded.path });
     } catch (cleanupError) {
-      logError('Could not clean up an unrecorded Cloudinary upload', cleanupError);
+      logError('Could not clean up an unrecorded Supabase Storage upload', cleanupError);
     }
     throw error;
   }
@@ -481,7 +496,7 @@ export const updateResource = asyncHandler(async (req, res) => {
   const nextCollege = req.body.college ?? resource.collegeId;
   const nextCategory = req.body.category ?? resource.categoryId;
   await validateReferences({ college: nextCollege, category: nextCategory });
-  const uploaded = req.file ? await uploadToCloudinary(req.file) : null;
+  const uploaded = req.file ? await uploadResourceFile(req.file, resource.id) : null;
   const changes = {};
   for (const field of ['title', 'description', 'department', 'subject']) {
     if (req.body[field] !== undefined) changes[field] = req.body[field];
@@ -491,30 +506,32 @@ export const updateResource = asyncHandler(async (req, res) => {
   if (req.body.academicYear !== undefined) changes.academicYear = Number(req.body.academicYear);
   if (req.body.company !== undefined) changes.companyId = req.body.company.trim() ? await findOrCreateCompany(req.body.company) : null;
   if (uploaded) {
-    changes.fileUrl = uploaded.secure_url;
-    changes.publicId = uploaded.public_id;
+    changes.fileUrl = uploaded.fileUrl;
+    changes.publicId = uploaded.path;
     changes.fileType = req.file.mimetype;
-    changes.fileSize = req.file.size;
+    changes.fileSize = uploaded.fileSize;
   }
   try {
     await updateRows('resources', { id: eq(resource.id) }, changes);
   } catch (error) {
     if (uploaded) {
       try {
-        await deleteCloudinaryAsset(uploaded.public_id, 'raw');
+        await deleteStoredResource({ id: resource.id, fileUrl: uploaded.fileUrl, publicId: uploaded.path });
       } catch (cleanupError) {
-        logError('Could not clean up a replacement Cloudinary upload', cleanupError);
+        logError('Could not clean up an unrecorded replacement Supabase Storage upload', cleanupError);
       }
     }
     throw error;
   }
-  if (uploaded) await deleteCloudinaryAsset(resource.publicId, 'raw');
+  if (uploaded) await deleteStoredResource(resource);
   res.json({ success: true, resource: await getPopulatedResource(resource.id) });
 });
 
 export const deleteResource = asyncHandler(async (req, res) => {
   const resource = req.resource;
-  await deleteCloudinaryAsset(resource.publicId, 'raw');
+  if (!await deleteStoredResource(resource)) {
+    throw new AppError('This older file must be migrated from its previous storage provider before it can be deleted here.', 409);
+  }
   await deleteRows('resources', { id: eq(resource.id) });
   await updateContributorBadge(resource.uploaderId);
   res.json({ success: true, message: 'Resource deleted.' });
