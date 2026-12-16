@@ -80,9 +80,12 @@
   box-shadow: 0 6px 18px rgba(168, 66, 64, .2);
 }
 .admin-brand-mark {
-  overflow: hidden;
-  border: 1px solid rgba(168, 66, 64, .22);
-  background: #fcf9f4;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .admin-brand strong, .admin-brand small { display: block; }
 .admin-brand strong { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 15px; line-height: 1.25; }

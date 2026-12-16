@@ -16,12 +16,13 @@ export default function Layout() {
     || location.pathname === '/dashboard'
     || location.pathname === '/colleges'
     || location.pathname === '/bookmarks';
+  const isUpload = location.pathname === '/upload';
 
   return (
     <>
       <ParticleBackground />
       <AnimatedCursor />
-      <div className={`app-content${location.pathname === '/' ? ' landing-app' : ''}${isExplore ? ' explore-app' : ''}`}>
+      <div className={`app-content${location.pathname === '/' ? ' landing-app' : ''}${isExplore ? ' explore-app' : ''}${isUpload ? ' upload-app' : ''}`}>
         <Navbar />
         <AnimatePresence mode="wait">
           <motion.div

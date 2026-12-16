@@ -170,8 +170,6 @@ export default function HomePage() {
         </Reveal>
 
         <Reveal className="network-shell" delay={0.08}>
-          <span className="ambient-glow ambient-glow-one" aria-hidden="true" />
-          <span className="ambient-glow ambient-glow-two" aria-hidden="true" />
           <div className="hero-logo-stage">
             <img className="hero-logo-crest" src="/logo.webp" alt="InterCollege Connect crest" />
           </div>

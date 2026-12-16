@@ -22,9 +22,9 @@
 }
 
 .explore-app .brand-mark {
-  overflow: hidden;
-  border-color: rgba(168, 66, 64, .22);
-  background: #fcf9f4;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .explore-app .brand {

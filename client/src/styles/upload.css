@@ -1,3 +1,33 @@
+.app-content.upload-app {
+  --page: #fff;
+  --surface: rgba(255, 255, 255, .94);
+  --surface-solid: #fff;
+  --surface-raised: #fff5f4;
+  --text: #1b1b20;
+  --text-soft: #5f5e64;
+  --text-muted: #77747b;
+  --line: #e4e1e8;
+  --violet: #a84240;
+  --cyan: #c87c79;
+  --gradient: #a84240;
+  min-height: 100vh;
+  color: var(--text);
+  background: #fff;
+  font-family: "Instrument Sans", sans-serif;
+}
+.upload-app .site-header { border-bottom-color: #f0eceb; background: rgba(255, 255, 255, .94); }
+.upload-app .brand { color: #1b1b20; }
+.upload-app .brand-accent { color: #a84240; }
+.upload-app .nav-links a,
+.upload-app .nav-login,
+.upload-app .nav-user { color: #5f5e64; }
+.upload-app .nav-links a:hover,
+.upload-app .nav-links a.active,
+.upload-app .nav-login:hover,
+.upload-app .nav-user:hover { color: #1b1b20; }
+.upload-app .icon-button { color: #5f5e64; border-color: #e4e1e8; background: #fff; }
+.upload-app .particle-background { display: none; }
+
 .upload-page {
   --upload-ink: #1b1b20;
   --upload-muted: #5f5e64;

@@ -37,12 +37,11 @@
   letter-spacing: -.5px;
 }
 .landing-app .brand-mark {
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border: 1px solid rgba(168, 66, 64, .18);
-  border-radius: 12px;
-  background: #fcf9f4;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .landing-app .brand-accent { color: #a84240; }
 .landing-app .nav-links { gap: 34px; }
@@ -181,12 +180,12 @@
   position: relative;
   grid-column: span 6;
   min-height: 420px;
-  overflow: hidden;
+  overflow: visible;
   display: grid;
   place-items: center;
-  border: 1px solid #e4e1e8;
-  border-radius: 24px;
-  background: radial-gradient(circle at center, #fcf9f4 0%, #fff 74%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   isolation: isolate;
 }
 .hero-logo-stage {
@@ -196,17 +195,18 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  padding: 58px 24px;
+  padding: 56px 24px;
+  background: transparent;
   pointer-events: none;
 }
 .hero-logo-crest {
-  width: min(260px, 56%);
+  width: min(300px, 64%);
   aspect-ratio: 1;
   height: auto;
   display: block;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 12px 24px rgba(102, 34, 34, .12));
+  background: transparent;
+  filter: drop-shadow(0 12px 24px rgba(62, 24, 24, .14));
 }
 .ambient-glow {
   position: absolute;
@@ -400,7 +400,7 @@
   .landing-actions { gap: 9px; padding-top: 15px; }
   .landing-button { min-height: 44px; padding-inline: 15px; font-size: 12px; }
   .landing-button svg { width: 15px; height: 15px; }
-  .network-shell { min-height: 350px; border-radius: 18px; }
+  .network-shell { min-height: 350px; }
   .network-label { min-width: 0; gap: 6px; padding: 7px 8px; border-radius: 10px; }
   .network-label-campus { top: 10px; left: 10px; }
   .network-label-placement { top: 10px; right: 10px; }
@@ -410,8 +410,8 @@
   .network-label-icon svg { width: 16px; height: 16px; }
   .network-label strong { font-size: 10px; }
   .network-label small { font-size: 9px; }
-  .hero-logo-stage { padding: 54px 16px; }
-  .hero-logo-crest { width: min(195px, 56%); }
+  .hero-logo-stage { padding: 52px 16px; }
+  .hero-logo-crest { width: min(215px, 60%); }
   .landing-stats { padding-block: 8px 12px; }
   .landing-stats-strip { gap: 15px 10px; padding: 15px 12px; }
   .landing-stat { gap: 9px; }
